@@ -220,9 +220,43 @@
     return d;
   }
 
+  var jobBox = null;
+  /* ---------- v44: ek Company ke Kai Job/Trade (Fitter, Welder, Helper...) ---------- */
+  function jobLinesBox(max) {
+    var wrap = el('div', 'rf-jobs'), list = el('div', null, ''), n = 0;
+    wrap.dataset.max = String(max);
+    function addRow() {
+      if (list.children.length >= max) { return; }
+      var r = el('div', 'rf-jobrow', '');
+      r.style.cssText = 'display:grid;grid-template-columns:2fr 1fr 1.3fr auto;gap:6px;margin:6px 0;align-items:center;';
+      [['text', __t('पद (जैसे: Welder)'), 100, 'jt'], ['number', __t('कितने'), 5, 'jn'], ['text', __t('Salary ₹/माह'), 40, 'js']].forEach(function (c) {
+        var i = document.createElement('input'); i.type = c[0]; i.placeholder = c[1]; i.className = c[3]; i.autocomplete = 'off';
+        if (c[0] === 'number') { i.min = 1; i.max = 5000; } else i.maxLength = c[2];
+        i.style.cssText = 'width:100%;padding:9px;border:1px solid #cfd6e0;border-radius:8px;font-size:14px;box-sizing:border-box;'; r.appendChild(i);
+      });
+      var x = el('button', 'btn', '✕'); x.type = 'button'; x.title = 'हटाएं'; x.style.cssText = 'background:#fff;border:1px solid #cfd6e0;color:#c0392b;padding:6px 10px;';
+      x.onclick = function () { r.remove(); upd(); }; r.appendChild(x); list.appendChild(r); upd();
+    }
+    var add = el('button', 'btn', __t('➕ एक और पद / Trade जोड़ें')); add.type = 'button'; add.style.cssText = 'background:#fff;border:1px dashed #11766F;color:#11766F;font-weight:700;margin-top:4px;';
+    function upd() { add.style.display = list.children.length >= max ? 'none' : ''; }
+    add.onclick = addRow;
+    wrap.appendChild(list); wrap.appendChild(add);
+    wrap.collect = function () {
+      var out = [], bad = '';
+      Array.prototype.forEach.call(list.children, function (r) {
+        var t = r.querySelector('.jt').value.trim(), nn = r.querySelector('.jn').value.trim(), sal = r.querySelector('.js').value.trim();
+        if (!t && !nn && !sal) return;
+        if (!t || !(Number(nn) >= 1 && Number(nn) <= 5000) || !sal) { bad = __t('हर अतिरिक्त पद में पद का नाम, कितने चाहिए (संख्या) और Salary तीनों भरें।'); return; }
+        out.push({ t: t, n: Number(nn), s: sal });
+      });
+      return { bad: bad, json: out.length ? JSON.stringify(out) : '' };
+    };
+    return wrap;
+  }
+
   window.regOpen = function (name, edit) {
     var cfg = FORMS[name], host = $('regHost'); if (!cfg || !host) return;
-    editCtx = edit && edit.id ? edit : null;
+    editCtx = edit && edit.id ? edit : null; jobBox = null;
     cur = name; openedAt = Date.now(); sending = false; submitKey = newKey();
     var draft = editCtx ? editDraft(cfg, editCtx.values || {}) : loadDraft(name), sc = editCtx ? '' : staffCode();
     host.textContent = '';
@@ -249,6 +283,11 @@
       });
       box.appendChild(grid);
     });
+    if (name === 'company' && !editCtx) {
+      box.appendChild(el('div', 'rf-grp', __t('➕ इसी Company के और पद (Fitter, Welder, Helper, Carpenter...) — वैकल्पिक')));
+      box.appendChild(el('div', 'rf-tip', __t('ℹ️ ऊपर का पद + यहां जोड़े गए पद — सब एक ही Company ID में रहेंगे। Duty Time सब का एक ही रहेगा (अगले कदम में Benefits Form में भरेंगे)। ज़्यादा से ज़्यादा 9 और पद।')));
+      jobBox = jobLinesBox(9); box.appendChild(jobBox);
+    }
     var hp = el('div', 'rf-hp'); hp.innerHTML = '<label>Website<input type="text" id="rf_website" tabindex="-1" autocomplete="off"></label>'; box.appendChild(hp);
     var cons = el('label', 'rf-consent'); cons.innerHTML = '<input type="checkbox" id="rf_consent"><span>' + esc(cfg.consent) + ' <i style="color:#c0392b;font-style:normal">*</i></span>'; box.appendChild(cons);
     var acts = el('div', 'rf-actions');
@@ -318,6 +357,7 @@
       if (bad) { markBad(f, bad); if (!firstBad) firstBad = i; }
       else if (f.t !== 'file') params[f.k] = v;
     }); });
+    if (cur === 'company' && jobBox && !editCtx) { var jc = jobBox.collect(); if (jc.bad) { setMsg(jc.bad, false); jobBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } if (jc.json) params.extrajobs = jc.json; }
     var sc = $('rf_staff'); params['staff code'] = sc ? sc.value : '';
     if (editCtx) { params.action = 'updateregistration'; params.id = editCtx.id; params.mobile = editCtx.mobile; delete params['staff code']; }
     else if (submitKey) params.submitKey = submitKey;
@@ -414,6 +454,24 @@
         if (window.cfShowPanel) window.cfShowPanel('online'); else location.href = 'placement.html?cid=' + encodeURIComponent(data.id || '') + '#companyinfo';
       };
       ok.appendChild(nb);
+      if (data.extra) ok.appendChild(el('div', 'rf-tip', __t('✅ कुल ') + (Number(data.extra) + 1) + __t(' पद इस Company ID में जुड़ गए।')));
+      var mb = el('button', 'btn', __t('➕ इसी Company के और पद जोड़ें')); mb.type = 'button'; mb.style.cssText = 'background:#fff;border:1px dashed #11766F;color:#11766F;font-weight:700;';
+      mb.onclick = function () {
+        mb.style.display = 'none';
+        var bx = el('div', 'rf-tip', ''), jb = jobLinesBox(9), go = el('button', 'btn btn-primary', __t('✅ ये पद जोड़ें')), mm = el('p', null, '');
+        go.type = 'button'; bx.appendChild(jb); bx.appendChild(go); bx.appendChild(mm); mb.parentNode.insertBefore(bx, mb.nextSibling);
+        go.onclick = async function () {
+          var c = jb.collect(); if (c.bad || !c.json) { mm.style.color = '#c0392b'; mm.textContent = c.bad || __t('कम से कम एक पद भरें।'); return; }
+          go.disabled = true; mm.style.color = '#555'; mm.textContent = __t('⏳ जोड़ रहे हैं...');
+          try {
+            var rs = await fetch(SEARCH_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ action: 'addvacancies', form: 'company', id: data.id, mobile: params['contact number'] || '', extrajobs: c.json }) });
+            var d2 = await rs.json();
+            if (d2 && d2.status === 'ok') { mm.style.color = '#11766F'; mm.textContent = __t('✅ जुड़ गए। इस Company में अब कुल पद: ') + d2.total; }
+            else { mm.style.color = '#c0392b'; mm.textContent = (d2 && d2.message) || __t('कुछ गड़बड़ हुई — दोबारा कोशिश करें।'); go.disabled = false; }
+          } catch (e) { mm.style.color = '#c0392b'; mm.textContent = __t('Internet चेक करके दोबारा कोशिश करें।'); go.disabled = false; }
+        };
+      };
+      ok.appendChild(mb);
     } else {
       var sb = el('button', 'btn btn-primary', __t('🏢 अब Company / Job खोजें')); sb.type = 'button';
       sb.onclick = function () { host.style.display = 'none'; if (window.switchSearchTab) switchSearchTab('company'); var s = $('search'); if (s) s.scrollIntoView({ behavior: 'smooth' }); };
