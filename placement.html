@@ -419,6 +419,7 @@
     <div id="adminLoginBox" style="background:#fff;border-radius:12px;padding:26px;">
       <h3 style="margin-top:0;">🔐 Admin Login</h3>
       <div style="position:relative;margin-bottom:10px;"><input id="adminLoginPassword" type="password" placeholder="Admin Password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" onkeydown="if(event.key==='Enter'){adminLogin()}" style="width:100%;padding:10px 44px 10px 10px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;"><button type="button" onclick="togglePw('adminLoginPassword',this)" aria-label="Password दिखाएं" style="position:absolute;right:4px;top:4px;height:32px;width:36px;border:0;background:none;font-size:18px;cursor:pointer;">👁</button></div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:0 0 10px;color:#333;"><input type="checkbox" id="adminKeepLogin" checked> इस Device पर Login याद रखें (Logout करने तक)</label>
       <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="adminLogin()">Login करें</button>
       <p id="adminLoginMsg" style="font-size:13px;margin-top:8px;"></p>
     </div>

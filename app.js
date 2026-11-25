@@ -1351,6 +1351,7 @@ function embedGoogleForm(anchorId, evt) {
 // ---------------- 🔐 Admin Panel (सिर्फ ?admin=1 वाले Link से दिखता है) ----------------
 var ekveeraAdminPassword = '';
 var ekveeraAdminRole = '';   // v35: super / accounts / hr / training / support
+var EKV_ADM_KEEP = 'ekv_adm_keep', EKV_ADM_DAYS = 30;   // v45: Login yaad rakhna
 var EKV_ADM_SEP = '\u00a7\u00a7';   // Password + §§ + 2FA-Token (Server dono jaanchta hai)   // var (let nahi) taaki window.ekveeraAdminPassword bhi mile — Party / Rent / naye Admin hisse yahi padhte hain
 
 (function () {
@@ -1358,9 +1359,25 @@ var EKV_ADM_SEP = '\u00a7\u00a7';   // Password + §§ + 2FA-Token (Server dono 
   const panel = document.getElementById('adminPanelSection');
   if (params.get('admin') === '1' && panel) {
     panel.style.display = 'block';
-    adminInit();
+    adminAutoLogin().then(function (done) { if (!done) adminInit(); });
   }
 })();
+
+/* ---------- 🔁 v45: Login yaad rakhna (jab tak Logout na karo / 30 din) ---------- */
+function adminKeepSave(p, t) { try { localStorage.setItem(EKV_ADM_KEEP, JSON.stringify({ p: p, t: t || '', exp: Date.now() + EKV_ADM_DAYS * 864e5 })); } catch (e) {} }
+function adminKeepClear() { try { localStorage.removeItem(EKV_ADM_KEEP); } catch (e) {} }
+function adminKeepWanted() { const c = document.getElementById('adminKeepLogin'); return !c || c.checked; }
+async function adminAutoLogin() {
+  let k = null;
+  try { k = JSON.parse(localStorage.getItem(EKV_ADM_KEEP) || 'null'); } catch (e) {}
+  if (!k || !k.p || !(k.exp > Date.now())) { if (k) adminKeepClear(); return false; }
+  try {
+    const d = await vcSecurePost({ action: 'verifyadmin', probe: '1', password: k.t ? (k.p + EKV_ADM_SEP + k.t) : k.p });
+    if (d && d.status === 'ok') { adminEnterPanel(k.p, k.t, d, true); return true; }
+    adminKeepClear();            // Token purana / Password badla / Logout ho chuka — dobara Login
+  } catch (e) { /* Internet nahi — Login yaad rakha rehta hai, abhi form dikhega */ }
+  return false;
+}
 
 function adminLogin() {
   const password = document.getElementById('adminLoginPassword').value.trim();
@@ -1375,9 +1392,9 @@ function adminLogin() {
   vcSecurePost({ action: 'verifyadmin', password: password })
     .then(data => {
       if (data.status === 'ok') {
-        adminEnterPanel(password, '', data);
+        adminEnterPanel(password, '', data, adminKeepWanted());
       } else if (data.status === 'otp') {
-        adminAskOtp(password, data);
+        adminAskOtp(password, data, adminKeepWanted());
       } else {
         msgEl.style.color = 'red';
         const lockMsg = /लॉक|locked/i.test(data.message || '');
@@ -1392,7 +1409,8 @@ function adminLogin() {
 }
 
 /* ---------- 🔐 v35: Admin 2FA (Email Code) ---------- */
-function adminEnterPanel(password, token, data) {
+function adminEnterPanel(password, token, data, keep) {
+  if (keep) adminKeepSave(password, token); else if (keep === false) adminKeepClear();
   ekveeraAdminPassword = token ? (password + EKV_ADM_SEP + token) : password;
   ekveeraAdminRole = (data && data.role) || 'super';
   window.ekveeraAdminRole = ekveeraAdminRole;
@@ -1402,7 +1420,7 @@ function adminEnterPanel(password, token, data) {
   try { if (ekveeraAdminRole === 'super') adminRenderSecurity(true); } catch (e) {}
   try { adminEnterFull(); } catch (e) {}
 }
-function adminAskOtp(password, data) {
+function adminAskOtp(password, data, keep) {
   const box = document.getElementById('adminLoginBox'), msgEl = document.getElementById('adminLoginMsg');
   msgEl.style.color = '#1b7f3b'; msgEl.textContent = '📧 ' + (data.message || '');
   let o = document.getElementById('adminOtpBox'); if (o) o.remove();
@@ -1413,8 +1431,8 @@ function adminAskOtp(password, data) {
     const code = (document.getElementById('adminOtpInput').value || '').replace(/\D/g, '');
     if (code.length !== 6) { msgEl.style.color = 'red'; msgEl.textContent = __t('6 अंक का Code डालें।'); return; }
     msgEl.style.color = '#333'; msgEl.textContent = __t('जांचा जा रहा है...');
-    vcSecurePost({ action: 'adminotp', password: password, code: code }).then(d => {
-      if (d.status === 'ok') adminEnterPanel(password, d.token, d);
+    vcSecurePost({ action: 'adminotp', password: password, code: code, remember: keep ? '1' : '' }).then(d => {
+      if (d.status === 'ok') adminEnterPanel(password, d.token, d, keep);
       else { msgEl.style.color = 'red'; msgEl.textContent = d.message || __t('Code गलत है।'); }
     }).catch(() => { msgEl.style.color = 'red'; msgEl.textContent = __t('Server से जवाब नहीं आया।'); });
   };
@@ -1438,7 +1456,7 @@ function adminEnterFull() {
 function adminExitFull() {
   const panel = document.getElementById('adminPanelSection');
   try { if (ekveeraAdminPassword) vcSecurePost({ action: 'adminlogout', password: ekveeraAdminPassword }); } catch (e) {}   // v35: Server par purane Admin Token band
-  ekveeraAdminPassword = ''; ekveeraAdminRole = '';
+  ekveeraAdminPassword = ''; ekveeraAdminRole = ''; adminKeepClear();
   if (panel) panel.classList.remove('adm-full');
   document.body.classList.remove('adm-lock');
   const lb = document.getElementById('adminLoginBox'), cb = document.getElementById('adminControlsBox'), pw = document.getElementById('adminLoginPassword');
@@ -2155,7 +2173,7 @@ function adminRenderSecurity(locked) {
     const a = document.getElementById('admNewPw1').value, b = document.getElementById('admNewPw2').value, o = document.getElementById('admOldPw') ? document.getElementById('admOldPw').value : '';
     if (a !== b) return _saMsg(out, __t('दोनों Password एक जैसे नहीं हैं।'), false);
     const d = await vcSecurePost({ action: 'adminsetpw', oldPassword: o, newPassword: a, password: ekveeraAdminPassword });
-    if (d.status === 'ok') { { const tk = (ekveeraAdminPassword.split(EKV_ADM_SEP)[1] || ''); ekveeraAdminPassword = tk ? (a + EKV_ADM_SEP + tk) : a; } _saMsg(out, d.message || '', true); setTimeout(function () { adminRenderSecurity(true); }, 1500); } else _saMsg(out, d.message || '', false);
+    if (d.status === 'ok') { { const tk = (ekveeraAdminPassword.split(EKV_ADM_SEP)[1] || ''); ekveeraAdminPassword = tk ? (a + EKV_ADM_SEP + tk) : a; adminKeepClear(); } _saMsg(out, d.message || '', true); setTimeout(function () { adminRenderSecurity(true); }, 1500); } else _saMsg(out, d.message || '', false);
   }, true));
   sec.appendChild(out); host.insertBefore(sec, host.firstChild);
   adminLoadResetRequests();
