@@ -63,7 +63,7 @@
   .navlinks{display:flex;gap:24px;font-weight:500;font-size:15px;}
   .navlinks a{transition:color 0.2s ease;}
   .navlinks a:hover{color:var(--teal);}
-  @media (max-width:1180px){.navlinks{display:none;}}
+  @media (max-width:1320px){.navlinks{display:none;}}
 
   /* Hero */
   .hero{
@@ -369,7 +369,7 @@ section{padding:88px 0}.section-head{margin-bottom:42px}.section-head h2{font-si
 .float-wa{width:44px;height:44px;right:18px;bottom:18px;box-shadow:0 10px 22px rgba(37,211,102,.30);border:3px solid #fff}
 .float-wa svg{width:20px;height:20px}
 @media(max-width:900px){.hero .container{grid-template-columns:1fr}.hero-candidate-card{max-width:520px;margin:auto}.feature-grid{grid-template-columns:1fr 1fr}.journey-grid{grid-template-columns:1fr 1fr}.payment-panel{grid-template-columns:1fr}.qr-card{justify-self:start}.cta-card{flex-direction:column;align-items:flex-start}.cta-actions{justify-content:flex-start}}
-@media(max-width:1180px){.navlinks{display:none}.mobile-menu-btn{display:block}.nav>div:last-child{display:none}.mobile-menu{position:absolute;left:0;right:0;top:76px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(11,31,58,.12);padding:12px 24px}.mobile-menu.open{display:block}.mobile-menu a{display:block;padding:13px 4px;font-weight:700;color:var(--navy);border-bottom:1px solid #EEF1F5}}
+@media(max-width:1320px){.navlinks{display:none}.mobile-menu-btn{display:block}.nav>div:last-child{display:none}.mobile-menu{position:absolute;left:0;right:0;top:76px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(11,31,58,.12);padding:12px 24px}.mobile-menu.open{display:block}.mobile-menu a{display:block;padding:13px 4px;font-weight:700;color:var(--navy);border-bottom:1px solid #EEF1F5}}
 @media(max-width:680px){.container{padding:0 18px}.hero{padding:54px 0 66px}.hero h1{font-size:24px}.hero-stats div{padding:0 14px}.hero-stats div strong{font-size:22px}.trust-row{grid-template-columns:1fr 1fr}.trust-row>div:nth-child(2){border-right:0}.trust-row>div:nth-child(-n+2){border-bottom:1px solid var(--line)}.feature-grid,.journey-grid{grid-template-columns:1fr}.payment-panel{padding:24px}.cta-card{padding:30px}.cta-card h2{font-size:30px}.qr-card{width:200px}.qr-card img{width:160px;height:160px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
@@ -926,3 +926,113 @@ body.adm-lock{overflow:hidden}
 .hb-pill.ok{background:#eaf6ee;color:#1b7f3b}.hb-pill.no{background:#fff3df;color:#a35c00}.hb-pill.ex{background:#fdecea;color:#b42318}
 .hb-act{display:flex;gap:14px;margin-top:6px;font-size:13.5px}.hb-act a{color:#1a56db;font-weight:700;text-decoration:none}
 .sf-stat small{display:block;font-size:11.5px;color:#596579;margin-top:2px}
+
+/* =====================================================================================
+   EkVeera v47 — Professional Look (sirf dikhawat; kaam/logic/JS/text me koi badlav nahi)
+   Is nishan se neeche ka poora hissa mita denge to site pehle jaisi ho jayegi.
+   Niyam: ek hi gehra neela (navy) + ek hi accent (amber, sirf mukhya button), baaki shaant safed/halka-grey.
+   ===================================================================================== */
+:root{
+  --navy:#10233F;--navy-deep:#0A1830;--teal:#1E7F7A;--teal-dark:#17635F;--amber:#E8A92E;--amber-deep:#C98E1A;
+  --cream:#F6F7F9;--paper:#fff;--ink:#1B2538;--ink-soft:#586277;--line:#E3E7ED;
+  --svc-train:#10233F;--svc-job:#10233F;--svc-rent:#10233F;--svc-home:#10233F;
+  --r-lg:14px;--r-md:10px;--r-sm:8px;--radius:12px;
+  --sh-1:0 1px 2px rgba(16,35,63,.05),0 2px 8px rgba(16,35,63,.05);
+  --sh-2:0 2px 4px rgba(16,35,63,.06),0 10px 28px rgba(16,35,63,.10);
+  --shadow:var(--sh-1);
+}
+body{font-size:16px;line-height:1.65;background:var(--cream)}
+h2{font-weight:700}
+.eyebrow{color:var(--teal-dark);letter-spacing:.1em;font-size:12.5px}
+/* emoji ko shaant (rang-heen) rakhna: text-style glyph */
+.feature-icon,.stat-title,.eyebrow,.page-heading small{font-variant-emoji:text}
+
+/* ---------- Header: saaf safed, patli line, active neeche-line ---------- */
+header{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(16,35,63,.03)}
+.nav{min-height:64px;padding:8px 0;gap:12px}
+.brand{min-width:0;flex:0 1 auto}
+.brand-name{font-weight:700;letter-spacing:-.01em;font-size:19px;white-space:nowrap}
+.brand-logo{filter:none;width:42px;height:42px}
+.navlinks{gap:2px;flex-wrap:nowrap;white-space:nowrap}
+.navlinks a{font-size:14px;font-weight:600;border-radius:8px;padding:8px 10px;color:#33405A;position:relative}
+.navlinks a:hover{background:#F0F3F7;color:var(--navy)}
+.navlinks a[aria-current="page"],.navlinks a.active{color:var(--navy);background:transparent;box-shadow:inset 0 -2px 0 var(--amber);border-radius:0}
+.nav-dropdown-menu{border-radius:10px;box-shadow:var(--sh-2);border:1px solid var(--line);background:#fff}
+@media (max-width:1320px){.navlinks a{padding:8px 7px;font-size:13.5px}}
+@media (max-width:1240px){.navlinks{display:none}}
+
+/* ---------- Page heading band: gehra neela, seedha, bina glow ---------- */
+.page-heading{background:var(--navy);padding:40px 20px 36px;font-weight:700;font-size:clamp(24px,3.6vw,34px);border-bottom:3px solid var(--amber)}
+.page-heading::after{display:none}
+.page-heading small{color:#B9C5D8;font-size:15.5px;font-weight:400}
+
+/* ---------- Buttons: ek jaisi shape; mukhya = amber; baaki = neela outline ---------- */
+.btn{border-radius:10px;font-weight:600;padding:12px 22px;font-size:15px;letter-spacing:0}
+.btn:hover{transform:none;box-shadow:0 4px 12px rgba(16,35,63,.14)}
+.btn-primary{background:var(--amber);color:#1c1403;border:1px solid var(--amber-deep);box-shadow:none}
+.btn-primary:hover{background:#F0B63F;transform:none;box-shadow:0 4px 12px rgba(201,142,26,.28)}
+.btn-ghost{border:1px solid rgba(255,255,255,.4);color:#fff;background:transparent}
+.hero .btn-ghost{background:transparent;border-color:rgba(255,255,255,.4)}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-whatsapp{background:#1FA855;color:#fff;border:1px solid #178a45}
+.feature-card .btn{background:var(--navy);color:#fff;border:1px solid var(--navy)}
+.feature-card .btn:hover{filter:none;background:#183459;box-shadow:0 4px 12px rgba(16,35,63,.2)}
+
+/* ---------- Hero ---------- */
+.hero,.hero-home{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%)}
+.hero::before,.hero::after{display:none}
+.hero-home{padding:68px 0 96px}
+.hero-home h1{font-weight:700;letter-spacing:-.02em}
+.hero-home h1 span,.hero h1 em{background:none;-webkit-text-fill-color:var(--amber);color:var(--amber)}
+.hero-home .eyebrow,.hero .eyebrow{color:#9FD3CE}
+.hero-tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#D7E3F1}
+.hero p.lead{color:#C3CEDF}
+.hero-stats div strong{color:#fff}
+.hero-candidate-card{border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 30px rgba(0,0,0,.28);border-radius:14px}
+
+/* ---------- Sections: gradient patti ki jagah saaf heading + patli line ---------- */
+section{padding:64px 0}
+.online-banner{background:var(--navy);box-shadow:none;border-bottom:1px solid rgba(255,255,255,.08)}
+.stat-title{background:none!important;color:var(--navy)!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;padding:0 0 10px!important;margin:0 0 18px!important;border-bottom:1px solid var(--line);font-weight:700;font-size:21px;letter-spacing:-.005em}
+.stat-title::after{content:"";display:block;position:absolute;left:0;bottom:-1px;width:56px;height:2px;background:var(--amber)}
+.stat-card{border-radius:10px;border:1px solid var(--line);box-shadow:var(--sh-1);padding:18px 22px}
+.stat-card::before{width:3px;background:var(--navy)}
+.stat-card strong{background:none!important;-webkit-text-fill-color:var(--navy)!important;color:var(--navy)!important;font-weight:700;font-size:28px}
+.stat-card span{font-weight:500}
+
+/* ---------- Cards: ek jaise safed, 1px border, halki chhaya; rangeen patti hata di ---------- */
+.card,.feature-card,.office-card,.rent-box,.rv-form{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-1)}
+.card:hover,.feature-card:hover{transform:none;box-shadow:var(--sh-2);border-color:#CBD3DE}
+.feature-card::before{height:3px;background:var(--navy)}
+.feature-icon{background:#EEF2F7;border-radius:12px;width:48px;height:48px;font-size:22px;color:var(--navy)}
+.card .num{color:var(--teal-dark)}
+.rent-intro .rent-box:first-child,.hs-page .rent-intro .rent-box:first-child{border-top:1px solid var(--line);border-left:4px solid var(--navy)}
+.rent-plan.best{background:#F1F8F6;border-color:#9CCBC3}
+
+/* ---------- Forms: saaf inputs ---------- */
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=password],input[type=date],input[type=search],select,textarea{border:1px solid #CBD3DE;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(16,35,63,.12)}
+
+/* ---------- Banners / notes: shaant ---------- */
+.help-note{background:#FBF6E8;border-bottom:1px solid #EADFB9;color:#5a4a1a}
+.countdown-banner{background:#F3E3B8;color:#3b2d06}
+.final-cta .cta-card,.format-strip,.sf-home-card{background:var(--navy);border-radius:14px;box-shadow:var(--sh-2)}
+.payment-panel{border-radius:14px}
+
+/* ---------- Footer ---------- */
+footer{background:var(--navy-deep);border-top:3px solid var(--amber)}
+footer a:hover{color:var(--amber)}
+
+/* ---------- Mobile ---------- */
+@media(max-width:680px){
+  body{font-size:15.5px}
+  section{padding:48px 0}
+  .hero-home{padding:48px 0 64px}
+  .page-heading{padding:30px 16px 26px}
+  .btn{padding:12px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (max-width:1320px){.navlinks{display:none}}
+.section-head{margin-left:auto;margin-right:auto;text-align:center}
+.section-head p{margin-left:auto;margin-right:auto}
+.section-head h2::after{left:50%!important;transform:translateX(-50%);margin-left:0!important;margin-right:0!important}
