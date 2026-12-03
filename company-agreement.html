@@ -188,7 +188,8 @@
     <label class="ag-calc" style="display:block">Join की तारीख डालें (Candidate जिस दिन काम पर आया): <input id="agJoin" type="date" style="padding:6px 8px;border:1px solid #cfd6e0;border-radius:8px;margin-left:6px"> <span id="agJoinOut"></span></label>
     <label class="ag-ok"><input type="checkbox" id="agOk"><span>मैंने नीचे की सभी शर्तें पढ़ ली हैं और Company की ओर से स्वीकार करता/करती हूँ। <i style="color:#c0392b;font-style:normal">*</i></span></label>
     <div class="ag-act">
-      <button class="btn btn-primary" type="button" id="agPrint">🖨️ Print / PDF बनाएँ</button>
+      <button class="btn btn-primary" type="button" id="agDl">⬇️ भरा हुआ Agreement Download करें (Word)</button>
+      <button class="btn" type="button" id="agPrint" style="background:#0B1F3A;color:#fff">🖨️ Print / PDF Save करें</button>
       <button class="btn" type="button" id="agWa" style="background:#128C4A;color:#fff">💬 WhatsApp पर EkVeera को बताएँ</button>
       <a class="btn" href="EkVeera_Company_Service_Agreement.docx" download>📄 खाली Agreement (Word)</a>
       <a class="btn" href="EkVeera_Company_Service_Agreement.pdf" target="_blank" rel="noopener">📑 खाली Agreement (PDF)</a>
@@ -269,6 +270,117 @@
     if(!document.getElementById('agOk').checked){msg('आगे बढ़ने के लिए सहमति (✔) पर टिक करें।',1);document.getElementById('agOk').focus();return false;}
     msg('');return true;
   }
+
+  /* ===== ⬇️ भरा हुआ Agreement — Word (.docx) Download (Browser में ही बनता है, कोई data कहीं नहीं जाता) ===== */
+  function loadDocx(){
+    if(window.docx)return Promise.resolve();
+    return new Promise(function(res,rej){var s=document.createElement('script');s.src='docx.min.js';s.onload=res;s.onerror=function(){rej(new Error('docx'));};document.head.appendChild(s);});
+  }
+  function buildWord(){
+    var X=window.docx,W=10426,NAVY='0B1F3A',GREY='6B778C';
+    var FONT={ascii:'Calibri',hAnsi:'Calibri',cs:'Mangal',eastAsia:'Calibri'};
+    var thin={style:X.BorderStyle.SINGLE,size:4,color:'9AA7B8'},allB={top:thin,bottom:thin,left:thin,right:thin};
+    function run(t,o){return new X.TextRun(Object.assign({text:t,font:FONT,size:21},o||{}));}
+    function para(ch,o){return new X.Paragraph(Object.assign({children:ch},o||{}));}
+    // HTML ke andar ka text (bold / italic / line-break ke saath) -> Word runs
+    function inl(el,base,out){
+      out=out||[];
+      [].forEach.call(el.childNodes,function(n){
+        if(n.nodeType===3){var t=n.nodeValue.replace(/\s+/g,' ');if(t)out.push(run(t,base));}
+        else if(n.nodeType===1){
+          var tg=n.tagName;
+          if(tg==='BR'){out.push(run('',Object.assign({},base,{break:1})));}
+          else if(tg==='B'||tg==='STRONG'){inl(n,Object.assign({},base,{bold:true}),out);if(n.parentNode.classList.contains('ag-sign')||(n.parentNode.parentNode&&n.parentNode.parentNode.classList&&n.parentNode.parentNode.classList.contains('ag-sign')&&n.parentNode.firstElementChild===n))out.push(run('',Object.assign({},base,{break:1})));}
+          else if(tg==='I'){inl(n,Object.assign({},base,{italics:true,color:GREY,size:18}),out);}
+          else inl(n,base,out);
+        }
+      });
+      return out;
+    }
+    function txt(el){return (el.textContent||'').replace(/\s+/g,' ').trim();}
+    function cell(ch,w,o){return new X.TableCell(Object.assign({children:ch,width:{size:w,type:X.WidthType.DXA},borders:allB,margins:{top:60,bottom:60,left:100,right:100}},o||{}));}
+    function table(rows,cols){return new X.Table({width:{size:W,type:X.WidthType.DXA},columnWidths:cols,rows:rows});}
+    var doc=document.getElementById('agDoc'),kids=[];
+
+    [].forEach.call(doc.children,function(el){
+      var c=el.classList,tg=el.tagName;
+      if(c.contains('ag-lh')){
+        var parts=[].slice.call(el.children);
+        parts.forEach(function(p,i){
+          if(p.tagName==='B')kids.push(para([run(txt(p),{bold:true,size:36,color:NAVY})],{alignment:X.AlignmentType.CENTER,spacing:{after:40}}));
+          else{var last=(i===parts.length-1);kids.push(para([run(txt(p),{size:17,color:'4A5568'})],{alignment:X.AlignmentType.CENTER,spacing:{after:last?120:20},border:last?{bottom:{style:X.BorderStyle.SINGLE,size:12,color:NAVY,space:4}}:undefined}));}
+        });
+      }
+      else if(tg==='H1')kids.push(para([run(txt(el),{bold:true,size:34,color:NAVY})],{alignment:X.AlignmentType.CENTER,spacing:{before:160,after:40}}));
+      else if(c.contains('ag-sub'))kids.push(para([run(txt(el),{size:20,color:'4A5568'})],{alignment:X.AlignmentType.CENTER,spacing:{after:140}}));
+      else if(c.contains('ag-intro'))kids.push(para(inl(el,{}),{spacing:{after:140,line:300}}));
+      else if(c.contains('ag-det')){
+        var rows=[].map.call(el.querySelectorAll('tr'),function(tr){
+          var td=tr.children;
+          return new X.TableRow({children:[
+            cell([para([run(txt(td[0]),{bold:true})])],3400,{shading:{type:X.ShadingType.CLEAR,color:'auto',fill:'F1F4F9'}}),
+            cell([para([run(txt(td[1]))])],W-3400)
+          ]});
+        });
+        kids.push(table(rows,[3400,W-3400]));kids.push(para([],{spacing:{after:80}}));
+      }
+      else if(c.contains('ag-keys')){
+        var ks=[].slice.call(el.querySelectorAll('.ag-k')),half=Math.floor(W/2),krow=[];
+        function kc(k,w){var b=k.querySelector('b'),sp=k.querySelector('span');return cell([para([run(txt(b),{bold:true,color:'7A5A00'})],{spacing:{after:30}}),para([run(txt(sp))])],w,{shading:{type:X.ShadingType.CLEAR,color:'auto',fill:'FFF9E6'},borders:{top:{style:X.BorderStyle.SINGLE,size:4,color:'E1C26A'},bottom:{style:X.BorderStyle.SINGLE,size:4,color:'E1C26A'},left:{style:X.BorderStyle.SINGLE,size:4,color:'E1C26A'},right:{style:X.BorderStyle.SINGLE,size:4,color:'E1C26A'}}});}
+        for(var i=0;i<ks.length;i+=2)krow.push(new X.TableRow({cantSplit:true,children:[kc(ks[i],half)].concat(ks[i+1]?[kc(ks[i+1],W-half)]:[cell([para([])],W-half)])}));
+        kids.push(table(krow,[half,W-half]));kids.push(para([],{spacing:{after:60}}));
+      }
+      else if(c.contains('ag-cl')){
+        var h=el.querySelector('h3');
+        if(h)kids.push(para([run(txt(h),{bold:true,size:24,color:NAVY})],{spacing:{before:140,after:40},keepNext:true}));
+        [].forEach.call(el.querySelectorAll('li'),function(li){kids.push(para(inl(li,{}),{numbering:{reference:'bul',level:0},spacing:{after:30,line:290}}));});
+        var en=el.querySelector('.ag-en');
+        if(en)kids.push(para([run(txt(en),{italics:true,size:18,color:GREY})],{spacing:{after:60}}));
+      }
+      else if(c.contains('ag-decl'))kids.push(para(inl(el,{}),{spacing:{before:160,after:140,line:300},border:allB,shading:{type:X.ShadingType.CLEAR,color:'auto',fill:'F7F9FC'}}));
+      else if(tg==='H3')kids.push(para([run(txt(el),{bold:true,size:24,color:NAVY})],{spacing:{before:160,after:60},keepNext:true}));
+      else if(c.contains('ag-scroll')){
+        var cw=[600,2200,1300,1200,1200,900,1500,1526];
+        var trs=[].map.call(el.querySelectorAll('tr'),function(tr,ri){
+          return new X.TableRow({cantSplit:true,height:ri?{value:480,rule:X.HeightRule.ATLEAST}:undefined,children:[].map.call(tr.children,function(td,ci){
+            return cell([para([run(txt(td),{bold:!ri,size:ri?19:18})],{alignment:X.AlignmentType.CENTER})],cw[ci],ri?{}:{shading:{type:X.ShadingType.CLEAR,color:'auto',fill:'D9E1F2'}});
+          })});
+        });
+        kids.push(table(trs,cw));kids.push(para([],{spacing:{after:100}}));
+      }
+      else if(c.contains('ag-sign')){
+        var bx=[].slice.call(el.children),hw=Math.floor(W/2),none={style:X.BorderStyle.NONE,size:0,color:'FFFFFF'};
+        kids.push(para([],{spacing:{before:300}}));
+        kids.push(new X.Table({width:{size:W,type:X.WidthType.DXA},columnWidths:[hw,W-hw],rows:[new X.TableRow({cantSplit:true,height:{value:1700,rule:X.HeightRule.ATLEAST},children:bx.map(function(b,i){
+          return new X.TableCell({width:{size:i?W-hw:hw,type:X.WidthType.DXA},borders:{top:{style:X.BorderStyle.SINGLE,size:6,color:'333333'},bottom:none,left:none,right:none},margins:{top:80,bottom:80,left:i?300:0,right:i?0:300},children:[para(inl(b,{}),{spacing:{line:360}})]});
+        })})]}));
+      }
+      else if(c.contains('ag-en'))kids.push(para([run(txt(el),{italics:true,size:18,color:GREY})],{spacing:{before:200}}));
+    });
+
+    return new X.Document({
+      creator:'EkVeera Placement & Services',title:'EkVeera Company Service Agreement',
+      numbering:{config:[{reference:'bul',levels:[{level:0,format:X.LevelFormat.BULLET,text:'•',alignment:X.AlignmentType.LEFT,style:{paragraph:{indent:{left:540,hanging:270}}}}]}]},
+      sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:720,bottom:720,left:740,right:740}}},children:kids}]
+    });
+  }
+  function dlName(){
+    var n=(g('name')||'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+    var d=new Date(),ds=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
+    return 'EkVeera_Company_Agreement_'+(n?n+'_':'')+ds+'.docx';
+  }
+  function download(){
+    if(!check())return;
+    sync();
+    var b=document.getElementById('agDl'),old=b.textContent;b.disabled=true;b.textContent='⏳ Word file बन रही है...';
+    loadDocx().then(function(){return window.docx.Packer.toBlob(buildWord());}).then(function(blob){
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=dlName();a.style.display='none';document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+      msg('✅ भरा हुआ Agreement (Word .docx) Download हो गया — "Downloads" folder में देखें। चाहें तो Print निकालकर हस्ताक्षर और मुहर लगाएँ।');
+    }).catch(function(){msg('Word file नहीं बन पाई — Internet चेक करके दोबारा कोशिश करें। (या "Print / PDF Save करें" दबाएँ।)',1);})
+    .then(function(){b.disabled=false;b.textContent=old;});
+  }
+  document.getElementById('agDl').addEventListener('click',download);
   document.getElementById('agPrint').addEventListener('click',function(){if(check()){sync();window.print();}});
   document.getElementById('agWa').addEventListener('click',function(){
     if(!check())return;
