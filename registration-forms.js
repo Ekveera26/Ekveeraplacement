@@ -108,6 +108,7 @@
     '.rf-f small{font-size:12px;color:#6b778c}.rf-f.bad input,.rf-f.bad select,.rf-f.bad textarea{border-color:#c0392b;background:#fff6f5}.rf-err{color:#c0392b;font-size:12px;font-weight:600}' +
     '.rf-staff{background:#eef6ff;border:1px dashed #7aa7d9;border-radius:10px;padding:9px 12px;font-size:13px;color:#1f3b63;margin:12px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}' +
     '.rf-staff input{background:#e5eaf1!important;color:#33415c;font-weight:700;cursor:not-allowed;max-width:220px;padding:6px 10px;border:1px solid #c5cfdd;border-radius:8px}' +
+    '.rf-agree{margin-top:16px;padding:12px 14px;background:#fff9e6;border:1px solid #e1c26a;border-radius:10px;font-size:13.5px;line-height:1.6}.rf-agree ul{margin:6px 0 8px;padding-left:20px}.rf-agree a{font-weight:700;display:inline-block;margin-bottom:8px}.rf-agree-ck{display:flex;gap:10px;align-items:flex-start;margin-top:4px;cursor:pointer}.rf-agree-ck input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}'+
     '.rf-consent{margin-top:16px;padding:12px 14px;background:#fff9e6;border:1px solid #efd98a;border-radius:10px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}.rf-consent input{margin-top:3px;width:18px;height:18px;flex:none}' +
     '.rf-warn{margin-top:12px;font-size:12.5px;color:#a33131;font-weight:600}.rf-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}' +
     '.rf-msg{margin-top:12px;font-size:14px;font-weight:700}.rf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}' +
@@ -289,6 +290,13 @@
       jobBox = jobLinesBox(9); box.appendChild(jobBox);
     }
     var hp = el('div', 'rf-hp'); hp.innerHTML = '<label>Website<input type="text" id="rf_website" tabindex="-1" autocomplete="off"></label>'; box.appendChild(hp);
+    if (name === 'company' && !editCtx) {
+      var ag = el('div', 'rf-agree');
+      ag.innerHTML = '<b>' + esc(__t('🤝 Company Service Agreement (ज़रूरी पढ़ें)')) + '</b><ul><li>' + esc(__t('शुल्क: ₹499 प्रति Candidate (सिर्फ़ जो Join करे)')) + '</li><li>' + esc(__t('EkVeera की ज़िम्मेदारी: Join से 30 दिन (1 महीना)')) + '</li><li>' + esc(__t('30 दिन के अंदर Candidate छोड़े तो 1 बदले का Candidate (Replacement)')) + '</li><li>' + esc(__t('30 दिन के बाद छोड़े तो EkVeera की कोई ज़िम्मेदारी नहीं')) + '</li></ul>' +
+        '<a href="company-agreement.html" target="_blank" rel="noopener">' + esc(__t('📄 पूरा Agreement पढ़ें / भरें / Print करें')) + '</a>' +
+        '<label class="rf-agree-ck"><input type="checkbox" id="rf_agree"><span>' + esc(__t('मैंने Company Service Agreement की शर्तें पढ़ ली हैं और स्वीकार करता/करती हूं।')) + ' <i style="color:#c0392b;font-style:normal">*</i></span></label>';
+      box.appendChild(ag);
+    }
     var cons = el('label', 'rf-consent'); cons.innerHTML = '<input type="checkbox" id="rf_consent"><span>' + esc(cfg.consent) + ' <i style="color:#c0392b;font-style:normal">*</i></span>'; box.appendChild(cons);
     var acts = el('div', 'rf-actions');
     var sb = el('button', 'btn btn-primary', editCtx ? __t('💾 बदलाव सेव करें') : __t('✅ जमा करें')); sb.type = 'button'; sb.id = 'rfSubmit'; sb.style.cssText = 'flex:1;min-width:200px;justify-content:center;'; sb.onclick = submit;
@@ -362,6 +370,7 @@
     if (editCtx) { params.action = 'updateregistration'; params.id = editCtx.id; params.mobile = editCtx.mobile; delete params['staff code']; }
     else if (submitKey) params.submitKey = submitKey;
     if (firstBad) { setMsg(__t('कृपया लाल निशान वाली जानकारी ठीक करें।'), false); firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (cur === 'company' && !editCtx && $('rf_agree') && !$('rf_agree').checked) { setMsg(__t('आगे बढ़ने के लिए Company Service Agreement पढ़कर उसकी सहमति (✔) पर टिक करें।'), false); $('rf_agree').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (!$('rf_consent').checked) { setMsg(__t('आगे बढ़ने के लिए नीचे सहमति (✔) पर टिक करें।'), false); $('rf_consent').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     params.consent = 'yes'; params.website = $('rf_website').value; params.elapsed = String(Math.round((Date.now() - openedAt) / 1000));
 
