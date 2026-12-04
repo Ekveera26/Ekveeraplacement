@@ -40,7 +40,7 @@
           { k: 'job type', l: __t('Job का प्रकार'), t: 'select', opts: JOBTYPE }
         ]],
         ['📎 Resume', [
-          { k: 'file', l: __t('अपना Resume Upload करें (PDF / Word / फोटो, 100 KB से कम)'), t: 'file', req: 1, full: 1, help: __t('⚠️ नोट: आपकी फ़ाइल का साइज़ 100 KB से कम होना चाहिए, नहीं तो अपलोड नहीं होगी। बड़ी फोटो/Word फ़ाइल चुनने पर वह अपने-आप 100 KB से छोटी कर दी जाती है और पहले उसका Preview दिखता है — पूरी फ़ाइल देखकर ही आगे बढ़ें।') },
+          { k: 'file', l: __t('अपना Resume Upload करें (PDF / Word / फोटो, 100 KB से कम)'), t: 'file', full: 1, help: __t('✅ Resume देना ज़रूरी नहीं है — जो देना चाहें वही अपलोड करें, बाकी इसे खाली छोड़कर आगे बढ़ें।') + ' ' + __t('⚠️ नोट: आपकी फ़ाइल का साइज़ 100 KB से कम होना चाहिए, नहीं तो अपलोड नहीं होगी। बड़ी फोटो/Word फ़ाइल चुनने पर वह अपने-आप 100 KB से छोटी कर दी जाती है और पहले उसका Preview दिखता है — पूरी फ़ाइल देखकर ही आगे बढ़ें।') },
           { k: 'remarks', l: __t('कोई और बात (वैकल्पिक)'), t: 'textarea', max: 300, full: 1 }
         ]]
       ]
@@ -292,7 +292,7 @@
     var hp = el('div', 'rf-hp'); hp.innerHTML = '<label>Website<input type="text" id="rf_website" tabindex="-1" autocomplete="off"></label>'; box.appendChild(hp);
     if (name === 'company' && !editCtx) {
       var ag = el('div', 'rf-agree');
-      ag.innerHTML = '<b>' + esc(__t('🤝 Company Service Agreement (ज़रूरी पढ़ें)')) + '</b><ul><li>' + esc(__t('शुल्क: ₹499 प्रति Candidate (सिर्फ़ जो Join करे)')) + '</li><li>' + esc(__t('EkVeera की ज़िम्मेदारी: Join से 30 दिन (1 महीना)')) + '</li><li>' + esc(__t('30 दिन के अंदर Candidate छोड़े तो 1 बदले का Candidate (Replacement)')) + '</li><li>' + esc(__t('30 दिन के बाद छोड़े तो EkVeera की कोई ज़िम्मेदारी नहीं')) + '</li></ul>' +
+      ag.innerHTML = '<b>' + esc(__t('🤝 Company Service Agreement (ज़रूरी पढ़ें)')) + '</b><ul><li>' + esc(__t('शुल्क: EkVeera द्वारा आपकी Company के लिए तय दर प्रति Candidate (सिर्फ़ जो Join करे)')) + '</li><li>' + esc(__t('EkVeera की ज़िम्मेदारी: Join से 30 दिन (1 महीना)')) + '</li><li>' + esc(__t('30 दिन के अंदर Candidate छोड़े तो 1 बदले का Candidate (Replacement)')) + '</li><li>' + esc(__t('30 दिन के बाद छोड़े तो EkVeera की कोई ज़िम्मेदारी नहीं')) + '</li></ul>' +
         '<a href="company-agreement.html" target="_blank" rel="noopener">' + esc(__t('📄 पूरा Agreement पढ़ें / भरें / Print करें')) + '</a>' +
         '<label class="rf-agree-ck"><input type="checkbox" id="rf_agree"><span>' + esc(__t('मैंने Company Service Agreement की शर्तें पढ़ ली हैं और स्वीकार करता/करती हूं।')) + ' <i style="color:#c0392b;font-style:normal">*</i></span></label>';
       box.appendChild(ag);

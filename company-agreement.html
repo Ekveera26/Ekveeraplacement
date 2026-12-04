@@ -6,17 +6,17 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EkVeera Company Service Agreement — कंपनी सेवा अनुबंध (₹499)</title>
-<meta name="description" content="EkVeera Company Service Agreement — ₹499 प्रति Candidate, 30 दिन की ज़िम्मेदारी, 30 दिन में छोड़े तो 1 Replacement। भरें, Print करें, हस्ताक्षर करें।">
+<title>EkVeera Company Service Agreement — कंपनी सेवा अनुबंध </title>
+<meta name="description" content="EkVeera Company Service Agreement — EkVeera द्वारा तय दर प्रति Candidate, 30 दिन की ज़िम्मेदारी, 30 दिन में छोड़े तो 1 Replacement। भरें, Print करें, हस्ताक्षर करें।">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="EkVeera Company Service Agreement">
-<meta property="og:description" content="कंपनी सेवा अनुबंध — ₹499 प्रति Candidate">
+<meta property="og:description" content="कंपनी सेवा अनुबंध">
 <meta property="og:image" content="https://ekveera26.github.io/Ekveeraplacement/og-ekveera.png">
 <meta property="og:url" content="https://ekveera26.github.io/Ekveeraplacement/company-agreement.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EkVeera Company Service Agreement">
-<meta name="twitter:description" content="कंपनी सेवा अनुबंध — ₹499 प्रति Candidate">
+<meta name="twitter:description" content="कंपनी सेवा अनुबंध">
 <meta name="twitter:image" content="https://ekveera26.github.io/Ekveeraplacement/og-ekveera.png">
 
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -182,20 +182,29 @@
       <label>कितने Candidate चाहिए <input id="agNum" data-k="num" type="number" min="1" max="5000" inputmode="numeric"></label>
       <label>कौन-सा पद / Trade <input id="agTrade" data-k="trade" maxlength="80" placeholder="जैसे: Helper, Fitter, Tele Caller"></label>
       <label>Salary (₹ प्रति माह) <input id="agSal" data-k="sal" maxlength="30" placeholder="जैसे: 12000"></label>
+      <label>शुल्क दर ₹ प्रति Candidate (EkVeera द्वारा तय) <span style="font-weight:400;font-size:12px;color:#5b6678" id="agRateHint">EkVeera ने जो दर बताई है वही भरें</span><input id="agRate" data-k="rate" type="number" min="1" max="1000000" step="any" inputmode="decimal" placeholder="जैसे: 499"></label>
+      <label class="full">दर की टिप्पणी / अलग-अलग पद की दर (यदि हो) <input id="agRateNote" data-k="rnote" maxlength="200" placeholder="जैसे: Helper ₹500, Fitter ₹800"></label>
       <label>आज की तारीख <input id="agDate" data-k="date" type="date"></label>
     </div>
     <div class="ag-calc" id="agCalc">कितने Candidate भरेंगे तो कुल शुल्क यहाँ दिखेगा।</div>
     <label class="ag-calc" style="display:block">Join की तारीख डालें (Candidate जिस दिन काम पर आया): <input id="agJoin" type="date" style="padding:6px 8px;border:1px solid #cfd6e0;border-radius:8px;margin-left:6px"> <span id="agJoinOut"></span></label>
     <label class="ag-ok"><input type="checkbox" id="agOk"><span>मैंने नीचे की सभी शर्तें पढ़ ली हैं और Company की ओर से स्वीकार करता/करती हूँ। <i style="color:#c0392b;font-style:normal">*</i></span></label>
     <div class="ag-act">
-      <button class="btn btn-primary" type="button" id="agDl">⬇️ भरा हुआ Agreement Download करें (Word)</button>
-      <button class="btn" type="button" id="agPrint" style="background:#0B1F3A;color:#fff">🖨️ Print / PDF Save करें</button>
+      <button class="btn btn-primary" type="button" id="agPrint">🖨️ Print / PDF बनाएँ</button>
       <button class="btn" type="button" id="agWa" style="background:#128C4A;color:#fff">💬 WhatsApp पर EkVeera को बताएँ</button>
       <a class="btn" href="EkVeera_Company_Service_Agreement.docx" download>📄 खाली Agreement (Word)</a>
       <a class="btn" href="EkVeera_Company_Service_Agreement.pdf" target="_blank" rel="noopener">📑 खाली Agreement (PDF)</a>
     </div>
     <div class="ag-msg" id="agMsg" role="alert"></div>
   </div>
+
+  <details class="ag-card no-print" id="agGen">
+    <summary style="cursor:pointer;font-weight:700">🔗 EkVeera Team के लिए: किसी Company का दर वाला Link बनाएँ</summary>
+    <p class="ag-note" style="margin-top:8px">Company का नाम (वैकल्पिक) और EkVeera द्वारा तय दर डालें। नीचे का Link Company को भेजें — खुलते ही दर भरी हुई मिलेगी और Company उसे बदल नहीं पाएगी।</p>
+    <div class="ag-grid"><label>Company का नाम (वैकल्पिक) <input id="gnCo" maxlength="120"></label><label>दर ₹ प्रति Candidate <input id="gnRate" type="number" min="1" step="any" inputmode="decimal"></label></div>
+    <div class="ag-calc" id="gnOut">दर डालते ही Link यहाँ बनेगा।</div>
+    <div class="ag-act"><button class="btn" type="button" id="gnCopy">📋 Link Copy करें</button><button class="btn" type="button" id="gnWa" style="background:#128C4A;color:#fff">💬 WhatsApp पर भेजें</button></div>
+  </details>
 
   <div class="ag-doc" id="agDoc">
     <div class="ag-lh"><b>EkVeera Placement &amp; Services</b>
@@ -211,21 +220,22 @@
       <tr><td>Mobile / Email</td><td><span class="fv" data-f="mob"></span> <span class="fv" data-f="mail"></span></td></tr>
       <tr><td>GST / Registration No.</td><td><span class="fv" data-f="gst"></span></td></tr>
       <tr><td>पूरा पता</td><td><span class="fv" data-f="addr"></span></td></tr>
+      <tr><td>शुल्क दर (EkVeera द्वारा तय)</td><td>₹<span class="fv" data-f="rate"></span> प्रति Candidate &nbsp; <span class="fv" data-f="rnote"></span></td></tr>
       <tr><td>कितने Candidate / पद / Salary</td><td><span class="fv" data-f="num"></span> &nbsp; <span class="fv" data-f="trade"></span> &nbsp; <span class="fv" data-f="sal"></span></td></tr>
       <tr><td>अनुबंध की तारीख</td><td><span class="fv" data-f="date"></span></td></tr>
     </tbody></table>
 
-    <div class="ag-keys"><div class="ag-k"><b>शुल्क / Fee</b><span>₹499 प्रति Candidate (एक बार) — सिर्फ़ उस Candidate का जो Company में Join करे।</span></div><div class="ag-k"><b>ज़िम्मेदारी / Responsibility</b><span>Candidate के Join करने की तारीख से 30 दिन (1 महीना) तक EkVeera की ज़िम्मेदारी।</span></div><div class="ag-k"><b>30 दिन के अंदर छोड़े / Leaves within 30 days</b><span>EkVeera उसकी जगह 1 बदले का (Replacement) Candidate देगी — नया शुल्क नहीं।</span></div><div class="ag-k"><b>30 दिन के बाद छोड़े / After 30 days</b><span>EkVeera की कोई ज़िम्मेदारी नहीं (न Replacement, न Refund)।</span></div></div>
+    <div class="ag-keys"><div class="ag-k"><b>शुल्क / Fee</b><span>EkVeera द्वारा इस Company के लिए तय दर: ₹<span class="fv" data-f="rate"></span> प्रति Candidate (एक बार) — सिर्फ़ उस Candidate का जो Company में Join करे।</span></div><div class="ag-k"><b>ज़िम्मेदारी / Responsibility</b><span>Candidate के Join करने की तारीख से 30 दिन (1 महीना) तक EkVeera की ज़िम्मेदारी।</span></div><div class="ag-k"><b>30 दिन के अंदर छोड़े / Leaves within 30 days</b><span>EkVeera उसकी जगह 1 बदले का (Replacement) Candidate देगी — नया शुल्क नहीं।</span></div><div class="ag-k"><b>30 दिन के बाद छोड़े / After 30 days</b><span>EkVeera की कोई ज़िम्मेदारी नहीं (न Replacement, न Refund)।</span></div></div>
 <div class="ag-cl"><h3><span class="ag-n">1</span> सेवा <small>/ Service</small></h3><ul><li>EkVeera अपने Registered Candidate की जानकारी Company को देती है और Interview / Join कराने में मदद करती है। Candidate को रखना या न रखना Company का अपना फ़ैसला है।</li><li>EkVeera किसी Candidate के चयन (Selection) या हमेशा काम करने की गारंटी नहीं देती — सिर्फ़ नीचे लिखी 30 दिन की ज़िम्मेदारी और Replacement देती है।</li></ul><p class="ag-en">EkVeera shares registered candidates and helps with interview/joining. Hiring is the Company’s decision. No guarantee of selection.</p></div>
-<div class="ag-cl"><h3><span class="ag-n">2</span> शुल्क (Fee) <small>/ Fee</small></h3><ul><li>₹499 प्रति Candidate, एक बार का शुल्क — सिर्फ़ उस Candidate के लिए जो Company में Join कर चुका हो। जो Candidate चुना नहीं गया या Join नहीं हुआ, उसका कोई शुल्क नहीं।</li><li>शुल्क Candidate के Join करने के 7 दिन के अंदर देना है (या EkVeera द्वारा लिखित में बताई तारीख तक)। भुगतान सिर्फ़ EkVeera के आधिकारिक UPI / Bank खाते / Payment Link में करें और रसीद ज़रूर लें। किसी स्टाफ को बिना रसीद नकद न दें।</li><li>यदि सरकारी नियम से कोई कर (GST आदि) लागू होगा, तो EkVeera पहले से लिखकर बताएगी।</li><li>Company किसी भी Candidate से इस काम के लिए कोई पैसा, Deposit या Security नहीं लेगी।</li></ul><p class="ag-en">₹499 per candidate who joins (one-time), payable within 7 days of joining via EkVeera’s official channels. No fee for candidates not selected / not joined.</p></div>
+<div class="ag-cl"><h3><span class="ag-n">2</span> शुल्क (Fee) <small>/ Fee</small></h3><ul><li>शुल्क की दर EkVeera हर Company के लिए अलग-अलग तय करती है (Candidate की संख्या, पद, काम की जगह आदि के अनुसार)। इस Company के लिए EkVeera द्वारा तय दर: <b>₹<span class="fv" data-f="rate"></span> प्रति Candidate</b>, एक बार का शुल्क — सिर्फ़ उस Candidate के लिए जो Company में Join कर चुका हो। जो Candidate चुना नहीं गया या Join नहीं हुआ, उसका कोई शुल्क नहीं। कुल शुल्क = Join हुए Candidate की संख्या × यह दर।</li><li>यदि अलग-अलग पद की अलग दर तय हुई है तो वह ऊपर “दर की टिप्पणी” में लिखी है और वही लागू होगी। दर में कोई भी बदलाव दोनों पक्षों की लिखित सहमति से ही होगा; पहले से Join हो चुके Candidate पर पुरानी दर लागू रहेगी।</li><li>शुल्क Candidate के Join करने के 7 दिन के अंदर देना है (या EkVeera द्वारा लिखित में बताई तारीख तक)। भुगतान सिर्फ़ EkVeera के आधिकारिक UPI / Bank खाते / Payment Link में करें और रसीद ज़रूर लें। किसी स्टाफ को बिना रसीद नकद न दें।</li><li>यदि सरकारी नियम से कोई कर (GST आदि) लागू होगा, तो EkVeera पहले से लिखकर बताएगी।</li><li>Company किसी भी Candidate से इस काम के लिए कोई पैसा, Deposit या Security नहीं लेगी।</li></ul><p class="ag-en">Fee: the per-candidate rate fixed by EkVeera for this Company (one-time, only for candidates who join), payable within 7 days of joining via EkVeera’s official channels. No fee for candidates not selected / not joined.</p></div>
 <div class="ag-cl"><h3><span class="ag-n">3</span> 30 दिन (1 महीने) की ज़िम्मेदारी <small>/ 30-day responsibility</small></h3><ul><li>EkVeera की ज़िम्मेदारी Candidate के Join करने की तारीख से 30 दिन (1 महीना) तक है। Join की तारीख वही मानी जाएगी जो Company ने EkVeera को बताई / नीचे Placement Record में लिखी है।</li><li>यदि Candidate इन 30 दिनों के अंदर स्वयं काम छोड़ देता है (नौकरी छोड़ना / बिना बताए नहीं आना) या अपने खराब व्यवहार / काम न करने के कारण Company उसे हटाती है, तो EkVeera उसकी जगह <b>एक (1) बदले का Candidate (Replacement) देगी — बिना नया शुल्क लिए</b>।</li></ul><p class="ag-en">EkVeera is responsible for 30 days from the joining date. If the candidate leaves/absconds, or is removed for genuine misconduct/non-performance within 30 days, EkVeera provides one replacement at no extra fee.</p></div>
 <div class="ag-cl"><h3><span class="ag-n">4</span> 30 दिन के बाद <small>/ After 30 days</small></h3><ul><li>30 दिन पूरे होने के बाद Candidate काम छोड़ता है, तो EkVeera की कोई ज़िम्मेदारी नहीं होगी — न Replacement, न शुल्क की वापसी।</li></ul><p class="ag-en">After 30 days, no responsibility, no replacement and no refund.</p></div>
-<div class="ag-cl"><h3><span class="ag-n">5</span> Replacement की शर्तें <small>/ Replacement conditions</small></h3><ul><li>Candidate के छोड़ने की सूचना Company को 7 दिन के अंदर WhatsApp 9766284669 या Email ekveeraplacement26@gmail.com पर देनी है — Candidate का नाम / ID, आख़िरी काम का दिन और कारण के साथ। देर से दी सूचना पर Replacement देना EkVeera के हाथ में होगा।</li><li>Replacement के लिए उस Candidate का ₹499 शुल्क जमा होना ज़रूरी है।</li><li>हर Candidate पर Replacement सिर्फ़ <b>एक बार</b> मिलेगा। Replacement Candidate पर अलग से कोई 30 दिन की गारंटी या दूसरा Replacement नहीं होगा।</li><li>EkVeera Replacement Candidate देने की पूरी कोशिश 15 दिन के अंदर करेगी। Candidate की उपलब्धता और Company की ज़रूरत (योग्यता / जगह / Salary) पर यह निर्भर है।</li><li>ज़रूरत पड़ने पर Company हाज़िरी / Attendance का रिकॉर्ड या हटाने का कारण दिखाएगी।</li></ul><p class="ag-en">Inform EkVeera within 7 days with name/ID, last working day and reason. Fee must be paid. One replacement per candidate, only once; best effort within 15 days.</p></div>
+<div class="ag-cl"><h3><span class="ag-n">5</span> Replacement की शर्तें <small>/ Replacement conditions</small></h3><ul><li>Candidate के छोड़ने की सूचना Company को 7 दिन के अंदर WhatsApp 9766284669 या Email ekveeraplacement26@gmail.com पर देनी है — Candidate का नाम / ID, आख़िरी काम का दिन और कारण के साथ। देर से दी सूचना पर Replacement देना EkVeera के हाथ में होगा।</li><li>Replacement के लिए उस Candidate का तय शुल्क जमा होना ज़रूरी है।</li><li>हर Candidate पर Replacement सिर्फ़ <b>एक बार</b> मिलेगा। Replacement Candidate पर अलग से कोई 30 दिन की गारंटी या दूसरा Replacement नहीं होगा।</li><li>EkVeera Replacement Candidate देने की पूरी कोशिश 15 दिन के अंदर करेगी। Candidate की उपलब्धता और Company की ज़रूरत (योग्यता / जगह / Salary) पर यह निर्भर है।</li><li>ज़रूरत पड़ने पर Company हाज़िरी / Attendance का रिकॉर्ड या हटाने का कारण दिखाएगी।</li></ul><p class="ag-en">Inform EkVeera within 7 days with name/ID, last working day and reason. Fee must be paid. One replacement per candidate, only once; best effort within 15 days.</p></div>
 <div class="ag-cl"><h3><span class="ag-n">6</span> इन हालात में Replacement नहीं मिलेगा <small>/ When replacement does NOT apply</small></h3><ul><li>Company ने काम / Salary / पद / ड्यूटी का समय / काम की जगह बदल दी हो, या जो वादा किया था उससे अलग काम कराया हो।</li><li>Salary समय पर न दी गई हो या वादे से / कानूनी न्यूनतम मज़दूरी से कम दी गई हो।</li><li>काम की जगह पर असुरक्षा, गाली-गलौज, उत्पीड़न (Harassment) या ग़लत व्यवहार हुआ हो।</li><li>Company ने बिना Candidate की ग़लती के उसे हटाया हो, या Company / Project / पद बंद हो गया हो, या Company ने Lay-off किया हो।</li><li>Candidate की बीमारी, दुर्घटना, परिवार में आपात स्थिति या मृत्यु के कारण काम छूटा हो (ऐसे में EkVeera पूरी मदद करेगी, पर Replacement अनिवार्य नहीं)।</li><li>Company ने शुल्क जमा नहीं किया हो, या Join की जानकारी / छोड़ने की सूचना समय पर नहीं दी हो।</li></ul><p class="ag-en">No replacement if the Company changed job/salary/location, delayed salary, caused unsafe/unfair treatment, ended the post/business, removed the candidate without fault, or fee/notice requirements were not met.</p></div>
 <div class="ag-cl"><h3><span class="ag-n">7</span> Company की ज़िम्मेदारी <small>/ Company’s responsibilities</small></h3><ul><li>Job की सही जानकारी देना — पद, Salary, ड्यूटी का समय, काम की जगह, रहने / खाने की सुविधा (यदि हो)।</li><li>तय Salary समय पर देना, और कम से कम सरकार द्वारा तय न्यूनतम मज़दूरी देना; लागू हो तो PF / ESIC आदि कानूनी नियम मानना।</li><li>सुरक्षित और सम्मानजनक कामकाजी माहौल देना; किसी भी प्रकार का उत्पीड़न या भेदभाव न करना।</li><li>Candidate के असली दस्तावेज़ (Aadhaar, Certificate आदि) अपने पास न रखना; सिर्फ़ फ़ोटोकॉपी ले सकती है। Candidate से कोई Bond, Deposit या Security न लेना।</li><li>Candidate के Join करने के 2 दिन के अंदर EkVeera को Join की तारीख, Salary और पद की जानकारी देना (Placement Record भरना)।</li><li>EkVeera के Candidate की जानकारी सिर्फ़ भर्ती के लिए इस्तेमाल करना, किसी तीसरे को न देना।</li></ul><p class="ag-en">Give true job details, pay salary on time (at least minimum wages), provide a safe workplace, never keep original documents, confirm joining within 2 days, use candidate data only for hiring.</p></div>
 <div class="ag-cl"><h3><span class="ag-n">8</span> EkVeera की ज़िम्मेदारी <small>/ EkVeera’s responsibilities</small></h3><ul><li>Candidate की जानकारी उसकी सहमति से और अपनी जानकारी में सही देना; पहचान की बुनियादी जाँच करना (पुलिस Verification नहीं, जब तक अलग से तय न हो)।</li><li>Candidate को Company की बताई Job की शर्तें साफ़ बताना।</li><li>ऊपर लिखी 30 दिन की ज़िम्मेदारी और Replacement पूरी ईमानदारी से निभाना।</li><li>Candidate EkVeera का कर्मचारी नहीं है; Join होने के बाद वह Company का कर्मचारी माना जाएगा।</li></ul><p class="ag-en">EkVeera shares accurate candidate details with consent, does basic ID checks, explains job terms and honours the 30-day responsibility. Candidate becomes the Company’s employee after joining.</p></div>
-<div class="ag-cl"><h3><span class="ag-n">9</span> सीधे भर्ती करना (Bypass) न करना <small>/ No bypass</small></h3><ul><li>EkVeera द्वारा दिखाए / दिए Candidate को यदि Company 6 महीने के अंदर EkVeera को बताए बिना सीधे रखती है, तो भी प्रति Candidate ₹499 शुल्क देय होगा और ऐसे Candidate पर 30 दिन की ज़िम्मेदारी / Replacement लागू नहीं होगा।</li></ul><p class="ag-en">If the Company hires an EkVeera-introduced candidate directly within 6 months without informing EkVeera, the ₹499 fee is still payable and no guarantee applies.</p></div>
-<div class="ag-cl"><h3><span class="ag-n">10</span> ज़िम्मेदारी की सीमा <small>/ Limit of liability</small></h3><ul><li>Join होने के बाद Candidate के व्यवहार, चोरी, नुकसान, दुर्घटना, काम की गुणवत्ता या किसी भी नुकसान के लिए EkVeera ज़िम्मेदार नहीं होगी। Company को सलाह है कि अपनी ओर से पहचान / Police Verification करा ले।</li><li>किसी भी स्थिति में EkVeera की कुल ज़िम्मेदारी उस Candidate के लिए मिले ₹499 शुल्क से अधिक नहीं होगी।</li></ul><p class="ag-en">After joining, EkVeera is not liable for conduct, theft, damage, accident or performance. Total liability is limited to the ₹499 fee for that candidate. Company is advised to do its own verification.</p></div>
+<div class="ag-cl"><h3><span class="ag-n">9</span> सीधे भर्ती करना (Bypass) न करना <small>/ No bypass</small></h3><ul><li>EkVeera द्वारा दिखाए / दिए Candidate को यदि Company 6 महीने के अंदर EkVeera को बताए बिना सीधे रखती है, तो भी तय दर (₹<span class="fv" data-f="rate"></span>) प्रति Candidate शुल्क देय होगा और ऐसे Candidate पर 30 दिन की ज़िम्मेदारी / Replacement लागू नहीं होगा।</li></ul><p class="ag-en">If the Company hires an EkVeera-introduced candidate directly within 6 months without informing EkVeera, the agreed fee is still payable and no guarantee applies.</p></div>
+<div class="ag-cl"><h3><span class="ag-n">10</span> ज़िम्मेदारी की सीमा <small>/ Limit of liability</small></h3><ul><li>Join होने के बाद Candidate के व्यवहार, चोरी, नुकसान, दुर्घटना, काम की गुणवत्ता या किसी भी नुकसान के लिए EkVeera ज़िम्मेदार नहीं होगी। Company को सलाह है कि अपनी ओर से पहचान / Police Verification करा ले।</li><li>किसी भी स्थिति में EkVeera की कुल ज़िम्मेदारी उस Candidate के लिए मिले शुल्क (₹<span class="fv" data-f="rate"></span>) से अधिक नहीं होगी।</li></ul><p class="ag-en">After joining, EkVeera is not liable for conduct, theft, damage, accident or performance. Total liability is limited to the fee received for that candidate. Company is advised to do its own verification.</p></div>
 <div class="ag-cl"><h3><span class="ag-n">11</span> जानकारी की सुरक्षा (Privacy) <small>/ Privacy</small></h3><ul><li>Candidate और Company की जानकारी सिर्फ़ भर्ती के काम में इस्तेमाल होगी। जिसे Candidate चुना नहीं गया, उसकी जानकारी Company को हटानी होगी। विस्तार EkVeera की Privacy Policy (privacy.html) में है।</li></ul><p class="ag-en">Data is used only for hiring; delete data of candidates not selected. See Privacy Policy.</p></div>
 <div class="ag-cl"><h3><span class="ag-n">12</span> अवधि और समाप्ति <small>/ Term and ending</small></h3><ul><li>यह अनुबंध हस्ताक्षर की तारीख से 1 साल तक चलेगा और दोनों पक्षों की सहमति से आगे बढ़ाया जा सकता है। कोई भी पक्ष 15 दिन की लिखित सूचना देकर इसे समाप्त कर सकता है। जो Candidate पहले से Join हो चुके हैं, उन पर यह शर्तें पूरी अवधि तक लागू रहेंगी।</li></ul><p class="ag-en">Valid for 1 year, extendable; either side may end with 15 days’ written notice; existing placements remain covered.</p></div>
 <div class="ag-cl"><h3><span class="ag-n">13</span> विवाद <small>/ Disputes</small></h3><ul><li>कोई विवाद हो तो पहले आपस में बातचीत से सुलझाया जाएगा। न सुलझे तो मामला भारतीय क़ानून के अनुसार Maihar (मध्य प्रदेश) के न्यायालयों के क्षेत्र में रहेगा।</li><li>इस अनुबंध में कोई भी बदलाव तभी मान्य होगा जब दोनों पक्ष उसे लिखित में स्वीकार करें (हस्ताक्षर या Email से)।</li></ul><p class="ag-en">Settle amicably first; Indian law, Maihar (MP) jurisdiction. Changes only in writing by both parties.</p></div>
@@ -247,145 +257,46 @@
 <script>
 (function(){
   'use strict';
-  var FEE=499, DAYS=30;
+  var DAYS=30, LOCKED=false;
   var ins=[].slice.call(document.querySelectorAll('[data-k]')), outs=[].slice.call(document.querySelectorAll('[data-f]'));
   function g(k){var el=document.querySelector('[data-k="'+k+'"]');return el?(el.value||'').trim():'';}
   function fmtDate(v){if(!v)return '';var p=v.split('-');return p.length===3?p[2]+'-'+p[1]+'-'+p[0]:v;}
+  function rate(){var r=parseFloat(g('rate'));return r>0?r:0;}
+  function money(x){return String(Math.round(x*100)/100);}
   function sync(){
-    outs.forEach(function(o){var k=o.getAttribute('data-f'),v=g(k);if(k==='date')v=fmtDate(v);o.textContent=v;});
-    var n=parseInt(g('num'),10),c=document.getElementById('agCalc');
-    c.textContent=(n>0)?('कुल शुल्क = '+n+' Candidate × ₹'+FEE+' = ₹'+(n*FEE)+' (सिर्फ़ उनका जो Join करें)'):'कितने Candidate भरेंगे तो कुल शुल्क यहाँ दिखेगा।';
+    outs.forEach(function(o){var k=o.getAttribute('data-f'),v=g(k);if(k==='date')v=fmtDate(v);if(k==='rate')v=rate()?money(rate()):'______';o.textContent=v;});
+    var n=parseInt(g('num'),10),c=document.getElementById('agCalc'),r=rate();
+    c.textContent=(n>0&&r>0)?('कुल शुल्क = '+n+' Candidate × ₹'+money(r)+' = ₹'+money(n*r)+' (सिर्फ़ उनका जो Join करें)'):(r>0?'कितने Candidate भरेंगे तो कुल शुल्क यहाँ दिखेगा।':'पहले EkVeera द्वारा तय दर भरें, फिर Candidate की संख्या — कुल शुल्क यहाँ दिखेगा।');
     var j=document.getElementById('agJoin').value,jo=document.getElementById('agJoinOut');
     if(j){var d=new Date(j+'T00:00:00');d.setDate(d.getDate()+DAYS);var s=('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear();var f=new Date(j+'T00:00:00');f.setDate(f.getDate()+7);var fs=('0'+f.getDate()).slice(-2)+'-'+('0'+(f.getMonth()+1)).slice(-2)+'-'+f.getFullYear();jo.textContent=' → EkVeera की ज़िम्मेदारी की आख़िरी तारीख: '+s+' | शुल्क देने की तारीख: '+fs;}else jo.textContent='';
   }
   ins.forEach(function(i){i.addEventListener('input',sync);});
   document.getElementById('agJoin').addEventListener('input',sync);
   var dt=document.getElementById('agDate');if(!dt.value){var t=new Date();dt.value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);}
+  try{var qs=new URLSearchParams(location.search),qr=parseFloat(qs.get('rate')),qc=(qs.get('co')||'').slice(0,120);
+    if(qr>0&&qr<=1000000){var re=document.getElementById('agRate');re.value=money(qr);re.readOnly=true;LOCKED=true;document.getElementById('agRateHint').textContent='✓ यह दर EkVeera ने आपकी Company के लिए तय की है';}
+    if(qc&&!g('name'))document.getElementById('agName').value=qc;}catch(e){}
   sync();
+  (function(){var gc=document.getElementById('gnCo'),gr=document.getElementById('gnRate'),go=document.getElementById('gnOut'),cur='';
+    function mk(){var r=parseFloat(gr.value);if(!(r>0)){cur='';go.textContent='दर डालते ही Link यहाँ बनेगा।';return;}var q='?rate='+encodeURIComponent(money(r))+(gc.value.trim()?'&co='+encodeURIComponent(gc.value.trim()):'');cur=location.origin+location.pathname+q;go.textContent=cur;}
+    gc.addEventListener('input',mk);gr.addEventListener('input',mk);
+    document.getElementById('gnCopy').addEventListener('click',function(){if(!cur)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(cur).then(function(){go.textContent='✓ Copy हो गया: '+cur;},function(){});}});
+    document.getElementById('gnWa').addEventListener('click',function(){if(!cur)return;window.open('https://wa.me/?text='+encodeURIComponent('EkVeera Company Service Agreement (आपकी Company के लिए तय दर के साथ) — इस Link से भरें: '+cur),'_blank','noopener');});
+  })();
   function msg(t,bad){var m=document.getElementById('agMsg');m.textContent=t||'';m.className='ag-msg'+(bad?' bad':'');}
   function check(){
     if(!g('name')){msg('कृपया Company का नाम भरें।',1);document.getElementById('agName').focus();return false;}
     if(!g('person')){msg('कृपया हस्ताक्षर करने वाले का नाम भरें।',1);document.getElementById('agPerson').focus();return false;}
+    if(!(rate()>0)){msg('कृपया EkVeera द्वारा तय शुल्क दर (₹ प्रति Candidate) भरें।',1);document.getElementById('agRate').focus();return false;}
     if(!/^[6-9]\d{9}$/.test(g('mob'))){msg('कृपया 10 अंकों का सही Mobile Number भरें।',1);document.getElementById('agMob').focus();return false;}
     if(!document.getElementById('agOk').checked){msg('आगे बढ़ने के लिए सहमति (✔) पर टिक करें।',1);document.getElementById('agOk').focus();return false;}
     msg('');return true;
   }
-
-  /* ===== ⬇️ भरा हुआ Agreement — Word (.docx) Download (Browser में ही बनता है, कोई data कहीं नहीं जाता) ===== */
-  function loadDocx(){
-    if(window.docx)return Promise.resolve();
-    return new Promise(function(res,rej){var s=document.createElement('script');s.src='docx.min.js';s.onload=res;s.onerror=function(){rej(new Error('docx'));};document.head.appendChild(s);});
-  }
-  function buildWord(){
-    var X=window.docx,W=10426,NAVY='0B1F3A',GREY='6B778C';
-    var FONT={ascii:'Calibri',hAnsi:'Calibri',cs:'Mangal',eastAsia:'Calibri'};
-    var thin={style:X.BorderStyle.SINGLE,size:4,color:'9AA7B8'},allB={top:thin,bottom:thin,left:thin,right:thin};
-    function run(t,o){return new X.TextRun(Object.assign({text:t,font:FONT,size:21},o||{}));}
-    function para(ch,o){return new X.Paragraph(Object.assign({children:ch},o||{}));}
-    // HTML ke andar ka text (bold / italic / line-break ke saath) -> Word runs
-    function inl(el,base,out){
-      out=out||[];
-      [].forEach.call(el.childNodes,function(n){
-        if(n.nodeType===3){var t=n.nodeValue.replace(/\s+/g,' ');if(t)out.push(run(t,base));}
-        else if(n.nodeType===1){
-          var tg=n.tagName;
-          if(tg==='BR'){out.push(run('',Object.assign({},base,{break:1})));}
-          else if(tg==='B'||tg==='STRONG'){inl(n,Object.assign({},base,{bold:true}),out);if(n.parentNode.classList.contains('ag-sign')||(n.parentNode.parentNode&&n.parentNode.parentNode.classList&&n.parentNode.parentNode.classList.contains('ag-sign')&&n.parentNode.firstElementChild===n))out.push(run('',Object.assign({},base,{break:1})));}
-          else if(tg==='I'){inl(n,Object.assign({},base,{italics:true,color:GREY,size:18}),out);}
-          else inl(n,base,out);
-        }
-      });
-      return out;
-    }
-    function txt(el){return (el.textContent||'').replace(/\s+/g,' ').trim();}
-    function cell(ch,w,o){return new X.TableCell(Object.assign({children:ch,width:{size:w,type:X.WidthType.DXA},borders:allB,margins:{top:60,bottom:60,left:100,right:100}},o||{}));}
-    function table(rows,cols){return new X.Table({width:{size:W,type:X.WidthType.DXA},columnWidths:cols,rows:rows});}
-    var doc=document.getElementById('agDoc'),kids=[];
-
-    [].forEach.call(doc.children,function(el){
-      var c=el.classList,tg=el.tagName;
-      if(c.contains('ag-lh')){
-        var parts=[].slice.call(el.children);
-        parts.forEach(function(p,i){
-          if(p.tagName==='B')kids.push(para([run(txt(p),{bold:true,size:36,color:NAVY})],{alignment:X.AlignmentType.CENTER,spacing:{after:40}}));
-          else{var last=(i===parts.length-1);kids.push(para([run(txt(p),{size:17,color:'4A5568'})],{alignment:X.AlignmentType.CENTER,spacing:{after:last?120:20},border:last?{bottom:{style:X.BorderStyle.SINGLE,size:12,color:NAVY,space:4}}:undefined}));}
-        });
-      }
-      else if(tg==='H1')kids.push(para([run(txt(el),{bold:true,size:34,color:NAVY})],{alignment:X.AlignmentType.CENTER,spacing:{before:160,after:40}}));
-      else if(c.contains('ag-sub'))kids.push(para([run(txt(el),{size:20,color:'4A5568'})],{alignment:X.AlignmentType.CENTER,spacing:{after:140}}));
-      else if(c.contains('ag-intro'))kids.push(para(inl(el,{}),{spacing:{after:140,line:300}}));
-      else if(c.contains('ag-det')){
-        var rows=[].map.call(el.querySelectorAll('tr'),function(tr){
-          var td=tr.children;
-          return new X.TableRow({children:[
-            cell([para([run(txt(td[0]),{bold:true})])],3400,{shading:{type:X.ShadingType.CLEAR,color:'auto',fill:'F1F4F9'}}),
-            cell([para([run(txt(td[1]))])],W-3400)
-          ]});
-        });
-        kids.push(table(rows,[3400,W-3400]));kids.push(para([],{spacing:{after:80}}));
-      }
-      else if(c.contains('ag-keys')){
-        var ks=[].slice.call(el.querySelectorAll('.ag-k')),half=Math.floor(W/2),krow=[];
-        function kc(k,w){var b=k.querySelector('b'),sp=k.querySelector('span');return cell([para([run(txt(b),{bold:true,color:'7A5A00'})],{spacing:{after:30}}),para([run(txt(sp))])],w,{shading:{type:X.ShadingType.CLEAR,color:'auto',fill:'FFF9E6'},borders:{top:{style:X.BorderStyle.SINGLE,size:4,color:'E1C26A'},bottom:{style:X.BorderStyle.SINGLE,size:4,color:'E1C26A'},left:{style:X.BorderStyle.SINGLE,size:4,color:'E1C26A'},right:{style:X.BorderStyle.SINGLE,size:4,color:'E1C26A'}}});}
-        for(var i=0;i<ks.length;i+=2)krow.push(new X.TableRow({cantSplit:true,children:[kc(ks[i],half)].concat(ks[i+1]?[kc(ks[i+1],W-half)]:[cell([para([])],W-half)])}));
-        kids.push(table(krow,[half,W-half]));kids.push(para([],{spacing:{after:60}}));
-      }
-      else if(c.contains('ag-cl')){
-        var h=el.querySelector('h3');
-        if(h)kids.push(para([run(txt(h),{bold:true,size:24,color:NAVY})],{spacing:{before:140,after:40},keepNext:true}));
-        [].forEach.call(el.querySelectorAll('li'),function(li){kids.push(para(inl(li,{}),{numbering:{reference:'bul',level:0},spacing:{after:30,line:290}}));});
-        var en=el.querySelector('.ag-en');
-        if(en)kids.push(para([run(txt(en),{italics:true,size:18,color:GREY})],{spacing:{after:60}}));
-      }
-      else if(c.contains('ag-decl'))kids.push(para(inl(el,{}),{spacing:{before:160,after:140,line:300},border:allB,shading:{type:X.ShadingType.CLEAR,color:'auto',fill:'F7F9FC'}}));
-      else if(tg==='H3')kids.push(para([run(txt(el),{bold:true,size:24,color:NAVY})],{spacing:{before:160,after:60},keepNext:true}));
-      else if(c.contains('ag-scroll')){
-        var cw=[600,2200,1300,1200,1200,900,1500,1526];
-        var trs=[].map.call(el.querySelectorAll('tr'),function(tr,ri){
-          return new X.TableRow({cantSplit:true,height:ri?{value:480,rule:X.HeightRule.ATLEAST}:undefined,children:[].map.call(tr.children,function(td,ci){
-            return cell([para([run(txt(td),{bold:!ri,size:ri?19:18})],{alignment:X.AlignmentType.CENTER})],cw[ci],ri?{}:{shading:{type:X.ShadingType.CLEAR,color:'auto',fill:'D9E1F2'}});
-          })});
-        });
-        kids.push(table(trs,cw));kids.push(para([],{spacing:{after:100}}));
-      }
-      else if(c.contains('ag-sign')){
-        var bx=[].slice.call(el.children),hw=Math.floor(W/2),none={style:X.BorderStyle.NONE,size:0,color:'FFFFFF'};
-        kids.push(para([],{spacing:{before:300}}));
-        kids.push(new X.Table({width:{size:W,type:X.WidthType.DXA},columnWidths:[hw,W-hw],rows:[new X.TableRow({cantSplit:true,height:{value:1700,rule:X.HeightRule.ATLEAST},children:bx.map(function(b,i){
-          return new X.TableCell({width:{size:i?W-hw:hw,type:X.WidthType.DXA},borders:{top:{style:X.BorderStyle.SINGLE,size:6,color:'333333'},bottom:none,left:none,right:none},margins:{top:80,bottom:80,left:i?300:0,right:i?0:300},children:[para(inl(b,{}),{spacing:{line:360}})]});
-        })})]}));
-      }
-      else if(c.contains('ag-en'))kids.push(para([run(txt(el),{italics:true,size:18,color:GREY})],{spacing:{before:200}}));
-    });
-
-    return new X.Document({
-      creator:'EkVeera Placement & Services',title:'EkVeera Company Service Agreement',
-      numbering:{config:[{reference:'bul',levels:[{level:0,format:X.LevelFormat.BULLET,text:'•',alignment:X.AlignmentType.LEFT,style:{paragraph:{indent:{left:540,hanging:270}}}}]}]},
-      sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:720,bottom:720,left:740,right:740}}},children:kids}]
-    });
-  }
-  function dlName(){
-    var n=(g('name')||'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
-    var d=new Date(),ds=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
-    return 'EkVeera_Company_Agreement_'+(n?n+'_':'')+ds+'.docx';
-  }
-  function download(){
-    if(!check())return;
-    sync();
-    var b=document.getElementById('agDl'),old=b.textContent;b.disabled=true;b.textContent='⏳ Word file बन रही है...';
-    loadDocx().then(function(){return window.docx.Packer.toBlob(buildWord());}).then(function(blob){
-      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=dlName();a.style.display='none';document.body.appendChild(a);a.click();
-      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
-      msg('✅ भरा हुआ Agreement (Word .docx) Download हो गया — "Downloads" folder में देखें। चाहें तो Print निकालकर हस्ताक्षर और मुहर लगाएँ।');
-    }).catch(function(){msg('Word file नहीं बन पाई — Internet चेक करके दोबारा कोशिश करें। (या "Print / PDF Save करें" दबाएँ।)',1);})
-    .then(function(){b.disabled=false;b.textContent=old;});
-  }
-  document.getElementById('agDl').addEventListener('click',download);
   document.getElementById('agPrint').addEventListener('click',function(){if(check()){sync();window.print();}});
   document.getElementById('agWa').addEventListener('click',function(){
     if(!check())return;
     var n=parseInt(g('num'),10);
-    var t='Namaste EkVeera Placement & Services. Hamari Company ne Company Service Agreement padhkar sweekar kiya hai (Rs '+FEE+' per candidate, '+DAYS+' din ki zimmedari, 1 replacement).\nCompany: '+g('name')+'\nSampark vyakti: '+g('person')+(g('desig')?' ('+g('desig')+')':'')+'\nMobile: '+g('mob')+(g('mail')?'\nEmail: '+g('mail'):'')+(g('addr')?'\nPata: '+g('addr'):'')+(n>0?'\nCandidate chahiye: '+n:'')+(g('trade')?'\nPad/Trade: '+g('trade'):'')+(g('sal')?'\nSalary: '+g('sal'):'')+'\nHastakshar kiya hua Agreement scan karke bhej rahe hain.';
+    var t='Namaste EkVeera Placement & Services. Hamari Company ne Company Service Agreement padhkar sweekar kiya hai (Rs '+money(rate())+' per candidate, '+DAYS+' din ki zimmedari, 1 replacement).\nCompany: '+g('name')+'\nSampark vyakti: '+g('person')+(g('desig')?' ('+g('desig')+')':'')+'\nMobile: '+g('mob')+(g('mail')?'\nEmail: '+g('mail'):'')+(g('addr')?'\nPata: '+g('addr'):'')+(n>0?'\nCandidate chahiye: '+n:'')+(g('trade')?'\nPad/Trade: '+g('trade'):'')+(g('sal')?'\nSalary: '+g('sal'):'')+(g('rnote')?'\nDar ki tippani: '+g('rnote'):'')+'\nHastakshar kiya hua Agreement scan karke bhej rahe hain.';
     window.open('https://wa.me/919766284669?text='+encodeURIComponent(t),'_blank','noopener');
   });
 })();
