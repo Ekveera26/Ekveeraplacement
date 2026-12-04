@@ -352,7 +352,7 @@
       title: B('Admin: Login नहीं हो रहा / "गलत Password" / लॉक', 'Admin: cannot log in / "Wrong Password" / locked'),
       kw: 'admin login password galat lock wrong setpasswords testpassword',
       steps: [
-        B('Admin Panel सिर्फ़ **placement.html?admin=1** से खुलता है। वहाँ वही Password चलता है जो Apps Script के **ADMIN_UNLOCK_PASSWORD** में है।', 'The Admin Panel opens only via **placement.html?admin=1**. The password there is the one set in Apps Script **ADMIN_UNLOCK_PASSWORD**.'),
+        B('Admin Panel सिर्फ़ **admin.html** (अलग Admin Page — Admin ID + Password) से खुलता है। वहाँ वही Password चलता है जो Apps Script के **ADMIN_UNLOCK_PASSWORD** में है।', 'The Admin Panel opens only on the separate **admin.html** page (Admin ID + Password). The password there is the one set in Apps Script **ADMIN_UNLOCK_PASSWORD**.'),
         B('Password में आगे-पीछे Space न हो; Mobile Keyboard / Copy-Paste से जुड़े छुपे अक्षर अब अपने-आप हटा दिए जाते हैं।', 'No spaces before/after; hidden characters from mobile keyboards / copy-paste are now removed automatically.'),
         B('कई गलत कोशिशों पर कुछ देर के लिए लॉक हो जाता है — संदेश में बचे मिनट लिखे होते हैं, इंतज़ार करें।', 'After several wrong attempts it locks for a while — the message shows the minutes left; wait.'),
         B('Password याद न हो तो Apps Script में **testPassword** चलाकर देखें और ज़रूरत हो तो **setPasswords** से नया लगाएँ; फिर **Deploy → Manage deployments → ✏️ → New version → Deploy**।', 'If you do not remember it run **testPassword** in Apps Script and, if needed, set a new one with **setPasswords**; then **Deploy → Manage deployments → ✏️ → New version → Deploy**.')

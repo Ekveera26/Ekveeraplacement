@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev https://script.google.com https://script.googleusercontent.com https://fcm.googleapis.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.gstatic.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EkVeera Admin</title>
+<meta name="robots" content="noindex,nofollow">
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<script src="test-mode.js"></script>
+<script src="i18n.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+/* Company Benefits Form */
+.cf-mode{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.cf-mode .btn{width:100%;justify-content:center;text-align:center;text-decoration:none}
+.cf-btn-alt{background:#fff;border:1.5px solid var(--navy)!important;color:var(--navy)}
+.cf-meta{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:none}
+.cf-meta h3{margin:0 0 4px;color:var(--navy)}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cf-grid input,.cf-inputs input,.cf-inputs select,.cf-file{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;font-family:inherit;background:#fff;box-sizing:border-box}
+.cf-panel{display:none;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.cf-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cf-lang button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;color:var(--navy)}
+.cf-lang button.is-on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#cfProgress{font-weight:700;color:var(--teal-dark);font-size:14px}
+.cf-sec{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fbfcfe}
+.cf-sum{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:10px;background:#D9E1F2;border-radius:12px}
+.cf-sec[open] .cf-sum{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.cf-sum-c{font-size:12.5px;font-weight:700;color:#11766F;white-space:nowrap}
+.cf-row{padding:12px 14px;border-top:1px solid var(--line)}
+.cf-q{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.cf-no{display:inline-block;min-width:24px;text-align:center;background:var(--navy);color:#fff;border-radius:6px;font-size:12px;padding:1px 4px;margin-right:4px}
+.cf-inputs{display:grid;grid-template-columns:130px 1fr 1fr;gap:8px}
+.cf-inputs input:only-child{grid-column:1/-1}
+.cf-inputs:not(:has(select)){grid-template-columns:1fr 1fr}
+#cfMsg{margin-top:14px;font-size:14.5px;font-weight:700}
+#cfDraftNote{display:none;margin-bottom:12px;padding:10px 14px;background:#FFF9DB;border:1px solid #e6d98a;border-radius:10px;font-size:13.5px}
+.cf-adm-card{border:1px solid #dcdcdc;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.cf-adm-card.is-new{border-color:#E1A33C;background:#FFF9EC}
+.cf-adm-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cf-badge{background:#c0392b;color:#fff;border-radius:6px;font-size:11px;font-weight:800;padding:2px 7px}
+.cf-adm-meta{font-size:12.5px;color:#596579;margin-top:3px}
+.cf-adm-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cf-adm-btn{font-size:12.5px;border:1px solid #cfd6e0;background:#f5f5f5;border-radius:6px;padding:6px 10px;cursor:pointer;text-decoration:none;color:#172033}
+.sp-range{background:#f5f7fa;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.sp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sp-row:nth-child(2){grid-template-columns:1fr}
+.sp-range label{font-size:12px;font-weight:600;color:#596579;display:flex;flex-direction:column;gap:3px}
+.sp-range input{padding:8px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-family:inherit;width:100%;box-sizing:border-box}
+.sp-quick{display:flex;flex-wrap:wrap;gap:6px}
+.sp-quick button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:16px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+@media (max-width:640px){.cf-grid{grid-template-columns:1fr}.cf-inputs,.cf-inputs:not(:has(select)){grid-template-columns:1fr}}
+</style>
+</head>
+<body class="adm-page">
+<noscript><p style="padding:20px;color:#fff">Admin Panel ke liye JavaScript chalu karein.</p></noscript>
+<div id="adminPanelSection" style="display:block;background:#152241;padding:40px 0;">
+  <div class="container" style="max-width:480px;">
+    <div id="adminLoginBox" style="background:#fff;border-radius:12px;padding:26px;">
+      <h3 style="margin-top:0;">🔐 Admin Login</h3>
+      <input id="adminLoginId" type="text" placeholder="Admin ID" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" onkeydown="if(event.key==='Enter'){document.getElementById('adminLoginPassword').focus()}" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;margin-bottom:10px;">
+      <div style="position:relative;margin-bottom:10px;"><input id="adminLoginPassword" type="password" placeholder="Admin Password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" onkeydown="if(event.key==='Enter'){adminLogin()}" style="width:100%;padding:10px 44px 10px 10px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;"><button type="button" onclick="togglePw('adminLoginPassword',this)" aria-label="Password दिखाएं" style="position:absolute;right:4px;top:4px;height:32px;width:36px;border:0;background:none;font-size:18px;cursor:pointer;">👁</button></div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:0 0 10px;color:#333;"><input type="checkbox" id="adminKeepLogin" checked> इस Device पर Login याद रखें (Logout करने तक)</label>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="adminLogin()">Login करें</button>
+      <p id="adminLoginMsg" style="font-size:13px;margin-top:8px;"></p>
+    </div>
+
+    <div id="adminControlsBox" style="display:none;background:#fff;border-radius:12px;padding:26px;margin-top:16px;">
+      <details style="margin-bottom:16px;border:1px solid #cfd8e1;border-radius:10px;padding:10px 14px;background:#f7f9fc;"><summary style="cursor:pointer;font-weight:800;">💸 Refund Requests (Accounts / Super)</summary>
+        <div style="margin-top:10px"><button type="button" class="btn btn-primary" id="rfaBtn" style="padding:8px 14px">🔄 Refund Requests देखें</button> <span id="rfaMsg" style="font-weight:700;font-size:13.5px;margin-left:8px"></span><div id="rfaList"></div></div>
+      </details>
+      <details style="margin-bottom:16px;border:1px solid #cfd8e1;border-radius:10px;padding:10px 14px;background:#f7f9fc;"><summary style="cursor:pointer;font-weight:800;">✅ Company Verify / Reject (HR / Super)</summary>
+        <div style="margin-top:10px"><select id="cvaFilter" style="padding:8px;border:1px solid #cfd8e1;border-radius:8px"><option value="pending">Pending</option><option value="verified">Verified</option><option value="rejected">Rejected</option><option value="all">सभी</option></select>
+        <button type="button" class="btn btn-primary" id="cvaBtn" style="padding:8px 14px">🔄 Companies देखें</button> <span id="cvaMsg" style="font-weight:700;font-size:13.5px;margin-left:8px"></span><div id="cvaList"></div></div>
+      </details>
+      <details style="margin-bottom:16px;border:1px solid #f1b0a8;border-radius:10px;padding:10px 14px;background:#fff6f5;"><summary style="cursor:pointer;font-weight:800;color:#a8281c;">🚨 Data Breach (डेटा लीक / चोरी) — 1 पन्ने की प्रक्रिया</summary>
+        <div id="breachDoc" style="font-size:14px;line-height:1.7;margin-top:10px;">
+          <p><b>Data Breach क्या है:</b> किसी का Mobile, पता, Document, Password या Payment जानकारी बिना अनुमति किसी तीसरे के पास पहुँच जाए / खो जाए / बदल जाए (जैसे Admin Password लीक, Staff का ग़लत इस्तेमाल, Sheet ग़लती से Public, फ़ोन चोरी, Hack)।</p>
+          <ol>
+            <li><b>पहले 1 घंटे में रोकें:</b> Admin Password बदलें (Admin Panel), Apps Script के <i>Script Properties</i> में Token Secret बदलें (सब Login बाहर हो जाएँगे), संदिग्ध Staff की ID बंद करें, Google Sheet का Sharing (Anyone with link) बंद करें।</li>
+            <li><b>जाँचें:</b> Admin → Security Scan चलाएँ; Google Account → Security → Recent activity और Apps Script → Executions देखें। लिखें: क्या लीक हुआ, कितने लोगों का, कब से, कैसे।</li>
+            <li><b>सुधारें:</b> जिस खामी से लीक हुआ उसे बंद करें; Google Account का Password बदलें और 2-Step Verification चालू रखें; नया Code Deploy करें।</li>
+            <li><b>प्रभावित लोगों को बताएँ (48 घंटे में):</b> WhatsApp / App Inbox से सच्चा, सीधा संदेश: क्या जानकारी लीक हुई, उन्हें क्या सावधानी रखनी है (OTP / Password किसी को न दें), संपर्क: 9766284669।</li>
+            <li><b>सरकारी सूचना:</b> गंभीर मामले में साइबर पुलिस (Helpline <b>1930</b>, cybercrime.gov.in) में शिकायत करें; क़ानून लागू होने पर Data Protection Board को सूचना दें (सलाहकार / वकील से पूछ लें)।</li>
+            <li><b>रिकॉर्ड रखें:</b> तारीख़, क्या हुआ, किसे बताया, क्या सुधार किया — नीचे Print कर के फ़ाइल में रखें। फिर वही ग़लती न हो, इसके लिए Staff को दोबारा नियम समझाएँ।</li>
+          </ol>
+          <button type="button" class="btn" style="border:1px solid #a8281c;color:#a8281c;" onclick="ekvPrintBreach()">🖨️ Print करें</button>
+        </div>
+      </details>
+      <div id="adminPendingBanner" style="display:none;background:#E8A33D;color:#152241;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:16px;text-align:center;"></div>
+      <div id="adminCfBanner" style="display:none;background:#1F9D95;color:#fff;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:16px;text-align:center;"></div>
+
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button onclick="enableAdminAlerts()" style="width:100%;font-size:13px;border:1px solid var(--line);background:#f5f5f5;border-radius:6px;padding:8px 10px;cursor:pointer;">🔔 इस डिवाइस पर Live Alert चालू करें</button>
+      </div>
+      <p id="alertEnableMsg" style="font-size:12px;margin:0 0 16px;"></p>
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">📊 Dashboard</p>
+      <div class="dash-row"><label>तारीख<input type="date" id="dashDate"></label><button class="btn btn-primary" onclick="loadDashboard()">देखें / Refresh करें</button></div>
+      <div id="dashBox"></div>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">📋 Company Benefits Forms (किस Company ने भरा)</p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="cfAdminLoad()">देखें / Refresh करें</button>
+      <div id="adminCfList" style="margin-top:12px;font-size:13px;"></div>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">💰 Pending Payment Requests (टिक करके Approve)</p>
+      <p style="font-size:12.5px;color:#596579;margin:0 0 8px;">जो Request अपने-आप Approve नहीं हुई, वो सब यहाँ List में आती हैं — ✔ लगाकर एक साथ Approve करें।</p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="loadPendingRequests()">📋 Pending Requests दिखाएँ</button>
+      <div id="adminPendList" style="margin-top:10px;font-size:13px;"></div>
+      <p id="adminPendMsg" style="font-size:13px;margin-top:6px;"></p>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">💰 Payment Request Approve करें (एक-एक करके)</p>
+      <input id="adminReqId" type="text" placeholder="Request ID" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <input id="adminCompanyId" type="text" placeholder="Company ID" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="approveUnlockRequest()">Approve करें</button>
+      <p id="adminApproveMsg" style="font-size:13px;margin-top:8px;"></p>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">↩️ Refund दर्ज करें (Staff का Commission अपने-आप माइनस)</p>
+      <p style="font-size:12.5px;color:#596579;margin:0 0 8px;">Razorpay, PhonePe या Cash — किसी भी तरह से पैसा वापस किया हो, यहाँ दर्ज करें। Staff को अपने हिसाब में दिखेगा कि किस Candidate/Company का Refund हुआ।</p>
+      <select id="adminRfKind" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;"><option value="training">Training Candidate (₹99 Fee)</option><option value="company">Company Payment Request</option><option value="details">Candidate — Company Details (₹29)</option></select>
+      <input id="adminRfId" type="text" placeholder="Training ID (TRA-CAND001) / Request ID (PAY001 / CDR001)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <select id="adminRfVia" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;"><option value="Razorpay">Razorpay से Refund</option><option value="PhonePe">PhonePe से Refund</option><option value="Cash">Cash</option><option value="Other">दूसरा तरीका</option></select>
+      <input id="adminRfNote" type="text" maxlength="150" placeholder="वजह / Note (ज़रूरी नहीं)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="recordRefund()">↩️ Refund दर्ज करें</button>
+      <p id="adminRfMsg" style="font-size:13px;margin-top:8px;"></p>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">🏢 Training Candidate — Company Address</p>
+      <p style="font-size:12.5px;color:#596579;margin:0 0 8px;">Training पूरी कर चुके Candidate के Address Requests। Company का Address यहीं से भेजें — वह Candidate के App Inbox में जाएगा। Candidate का Reply (SELECTED / NOT SELECTED) अपने Gmail में पढ़कर यहाँ दर्ज करें।</p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="adAdminLoad()">📋 Address Requests दिखाएँ</button>
+      <div id="adAdminCounts" style="margin-top:10px;font-size:13px;font-weight:700;"></div>
+      <div id="adAdminList" style="margin-top:8px;font-size:13px;max-height:360px;overflow:auto;"></div>
+      <div id="adAdminForm" style="display:none;margin-top:12px;padding:12px;border:2px solid #1F9D95;border-radius:10px;background:#f4fbfa;">
+        <p id="adAdminSel" style="font-size:13.5px;font-weight:700;margin:0 0 8px;"></p>
+        <input id="adCompany" type="text" maxlength="100" placeholder="Company का नाम *" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+        <textarea id="adAddress" maxlength="300" rows="3" placeholder="Company का पूरा पता *" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;"></textarea>
+        <input id="adPerson" type="text" maxlength="60" placeholder="संपर्क व्यक्ति" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+        <input id="adPhone" type="tel" maxlength="25" placeholder="संपर्क फोन" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+        <input id="adPost" type="text" maxlength="80" placeholder="पद / काम (जैसे Telecaller)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+        <input id="adWhen" type="text" maxlength="80" placeholder="Interview की तारीख / समय" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+        <input id="adNote" type="text" maxlength="300" placeholder="ज़रूरी बात (जैसे ID Card साथ लाएँ)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="adAdminSend()">📧 Address Candidate को भेजें</button>
+      </div>
+      <p id="adAdminMsg" style="font-size:13px;margin-top:8px;"></p>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">🤝 Party / Contractor — बकाया और Invoice</p>
+      <p style="font-size:12.5px;color:#596579;margin:0 0 8px;">जो Company नहीं है (Thekedar / Contractor / कोई भी Party) और हमसे आदमी लेता है — उसके लिए अलग हिसाब। कई तरह के आदमी जोड़ें (जैसे 10 Helper, 20 Supervisor, 4 Fitter, 3 Welder), हर तरह का अपना Rate; कुल अपने-आप बनता है। "एक बार" या "हर महीना" चुनें। जब तक Payment दर्ज न हो या आप बंद न करें, बकाये का Alert आता रहेगा।</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" style="flex:1;min-width:140px;justify-content:center;" onclick="ptNew()">➕ नई Party</button>
+        <button class="btn btn-primary" style="flex:1;min-width:140px;justify-content:center;" onclick="ptLoad()">📋 बकाया सूची</button>
+        <button class="btn" style="flex:1;min-width:140px;justify-content:center;border:1px solid var(--line);" onclick="ptAlert()">🔔 अभी Alert भेजें</button>
+      </div>
+      <div id="ptTotals" style="margin-top:10px;font-size:14px;font-weight:700;"></div>
+
+      <div id="ptForm" style="display:none;margin-top:12px;padding:12px;border:2px solid #1F9D95;border-radius:10px;background:#f4fbfa;">
+        <p id="ptFormTitle" style="font-size:14px;font-weight:700;margin:0 0 8px;"></p>
+        <input id="ptName" type="text" maxlength="80" placeholder="Party / Company का नाम *" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+        <select id="ptType" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;"><option>Placement Contractor</option><option>Contractor</option><option>Individual</option><option>Other</option></select>
+        <input id="ptPerson" type="text" maxlength="60" placeholder="संपर्क व्यक्ति" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+        <input id="ptMobile" type="tel" maxlength="15" placeholder="मोबाइल नंबर" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+        <input id="ptEmail" type="email" maxlength="80" placeholder="Email (ज़रूरी नहीं)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+        <textarea id="ptAddress" rows="2" maxlength="300" placeholder="Party का पूरा पता (Invoice पर छपेगा)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;"></textarea>
+        <input id="ptGstin" type="text" maxlength="20" placeholder="Party का GSTIN (ज़रूरी नहीं)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+        <div id="ptBillBox">
+          <label style="font-size:12.5px;font-weight:600;">Billing</label>
+          <select id="ptBilling" onchange="ptBillingChanged()" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;"><option value="once">एक बार (Single time)</option><option value="monthly">हर महीना (Monthly)</option></select>
+          <label style="font-size:12.5px;font-weight:600;">शुरू की तारीख़</label>
+          <input id="ptStart" type="date" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+          <div id="ptMonthlyBox" style="display:none;">
+            <label style="font-size:12.5px;font-weight:600;">हर महीने की किस तारीख़ को Bill (1–28)</label>
+            <input id="ptBillDay" type="number" min="1" max="28" placeholder="खाली = शुरू की तारीख़ वाली" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+            <label style="font-size:12.5px;font-weight:600;">आख़िरी तारीख़ (ज़रूरी नहीं)</label>
+            <input id="ptEnd" type="date" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+          </div>
+        </div>
+        <p style="font-size:13px;font-weight:700;margin:6px 0 6px;">👷 आदमियों की Lines (काम — Rate — कितने आदमी)</p>
+        <div id="ptLines"></div>
+        <datalist id="ptWorkList"><option value="Helper"><option value="Supervisor"><option value="Fitter"><option value="Welder"><option value="Electrician"><option value="Plumber"><option value="Mason"><option value="Painter"><option value="Driver"><option value="Security Guard"><option value="Cleaner"><option value="Cook"><option value="Loader"></datalist>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <button type="button" class="btn" style="border:1px solid var(--line);" onclick="ptAddLine()">➕ आदमी का एक और प्रकार जोड़ें</button>
+          <button type="button" class="btn" style="border:1px solid var(--line);" onclick="ptExample()">📋 उदाहरण भरें</button>
+        </div>
+        <div id="ptPreview" style="font-size:14px;font-weight:700;color:#11766F;margin-bottom:8px;"></div>
+        <input id="ptNote" type="text" maxlength="300" placeholder="नोट (ज़रूरी नहीं)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="ptSaveBtn" class="btn btn-primary" style="flex:2;min-width:160px;justify-content:center;" onclick="ptSave()">💾 Party बनाएँ</button>
+          <button type="button" class="btn" style="flex:1;min-width:90px;justify-content:center;border:1px solid var(--line);" onclick="ptCancel()">रद्द करें</button>
+        </div>
+      </div>
+
+      <div id="ptPayForm" style="display:none;margin-top:12px;padding:12px;border:2px solid #E9B44C;border-radius:10px;background:#fffaf0;">
+        <p id="ptPaySel" style="font-size:13.5px;font-weight:700;margin:0 0 8px;"></p>
+        <input id="ptPayAmt" type="number" min="1" step="0.01" placeholder="मिली रकम (₹) *" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+        <select id="ptPayMode" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;"><option>Cash</option><option>UPI / PhonePe</option><option>Bank Transfer</option><option>Cheque</option><option>Other</option></select>
+        <input id="ptPayOn" type="date" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+        <input id="ptPayNote" type="text" maxlength="200" placeholder="नोट / Reference (ज़रूरी नहीं)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;">
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary" style="flex:2;justify-content:center;" onclick="ptPaySave()">💵 भुगतान दर्ज करें</button>
+          <button type="button" class="btn" style="flex:1;justify-content:center;border:1px solid var(--line);" onclick="ptPayCancel()">रद्द</button>
+        </div>
+      </div>
+
+      <div id="ptList" style="margin-top:10px;font-size:13px;max-height:520px;overflow:auto;"></div>
+      <p id="ptMsg" style="font-size:13px;margin-top:8px;"></p>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">🔗 Staff का Link बनाएँ (Advertisement के लिए)</p>
+      <p style="font-size:12.5px;color:#596579;margin:0 0 8px;">नया Staff जोड़ें और उसका Link तुरंत पाएँ। Staff "Staff List" Sheet में सेव होता है — इसलिए वेबसाइट की फ़ाइल बदलने पर भी Staff और उसका Payment-हिसाब (कौन किसके under है) बना रहता है। Staff इसी Link से आए Candidate / Company / Payment का हिस्सा पाता है।</p>
+      <input id="slName" type="text" maxlength="60" placeholder="Staff का नाम *" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <input id="slId" type="text" maxlength="40" placeholder="Staff ID (खाली छोड़ें तो अपने-आप बनेगी, जैसे Anak-01)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <select id="slUnder" onfocus="slLoad(true)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;"><option value="">सीधा Admin के under (कोई Team Leader नहीं)</option></select>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="slBtn" class="btn btn-primary" style="flex:1;min-width:150px;justify-content:center;" onclick="slCreate()">🔗 Link बनाएँ</button>
+        <button type="button" class="btn" style="flex:1;min-width:150px;justify-content:center;border:1px solid var(--line);" onclick="slLoad()">📋 सभी Staff के Link</button>
+      </div>
+      <p id="slMsg" style="font-size:13px;margin-top:8px;font-weight:700;"></p>
+      <div id="slOut" style="margin-top:8px;"></div>
+      <div id="slList" style="margin-top:8px;font-size:13px;max-height:520px;overflow:auto;"></div>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">👁️ Link Visits — कितने लोगों ने Staff का Link खोला</p>
+      <p style="font-size:12.5px;color:#596579;margin:0 0 8px;">हर Staff के Link की गिनती: आज / 7 दिन / 30 दिन, कौन सा Page खुला और किस जगह (src) से आए। किसी का नाम / Mobile सेव नहीं होता।</p>
+      <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="visLoad(true)">👁️ Visits दिखाएँ</button>
+      <p id="visMsg" style="font-size:13px;margin-top:8px;font-weight:700;"></p>
+      <div id="visOut" style="margin-top:8px;"></div>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">🛠️ Repair Center — कोई काम नहीं कर रहा?</p>
+      <p style="font-size:12.5px;color:#596579;margin:0 0 8px;">जब आप बताएँगे तभी चलता है, अपने-आप कभी नहीं। पहले Problem लिखें → 🔍 जाँच → 👀 देखो (कुछ नहीं बदलता) → 🛠️ Repair। कोई Data Delete नहीं होता। जो इन सुरक्षित उपायों से न सुधरे, उसकी Report कॉपी करके Developer को दें।</p>
+      <select id="rpArea" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;"></select>
+      <textarea id="rpNote" rows="3" maxlength="600" placeholder="क्या काम नहीं कर रहा और पहले कैसे चलता था? जैसे: Candidate की ID Search में नहीं दिख रही, पहले दिखती थी।" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;"></textarea>
+      <input id="rpEx" maxlength="40" placeholder="उदाहरण ID या Mobile (हो तो) — जैसे CAND007 / 98XXXXXX12" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;">
+      <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="rpSubmit()">📨 Problem दर्ज करें</button>
+      <button type="button" class="btn" style="width:100%;justify-content:center;border:1px solid var(--line);margin-top:6px;" onclick="rpLoad()">🔄 Problems की सूची दिखाएँ</button>
+      <button type="button" class="btn" style="width:100%;justify-content:center;border:1px solid var(--line);margin-top:6px;" onclick="rpClearBrowser()">🧹 इस Browser का पुराना Cache साफ़ करें</button>
+      <p id="rpMsg" style="font-size:13px;margin-top:8px;font-weight:700;"></p>
+      <div id="rpList" style="margin-top:6px;"></div>
+
+      <hr>
+      <p style="font-size:14px;font-weight:700;margin:16px 0 8px;">🏍️ For Rent + 🏠 Home Service — आज का हिसाब</p>
+      <p style="font-size:12.5px;color:#596579;margin:0 0 8px;">आज कितने लोगों ने सामान दर्ज किया (Giver) और कितने ने सामान लिया (Taker), और कितनी कमाई हुई।</p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="rentAdminStats()">📊 हिसाब दिखाएँ</button>
+      <div id="rentAdminOut" style="margin-top:10px;font-size:13.5px;"></div>
+
+      <hr style="margin:16px 0;">
+      <div id="adminExtraBox"></div>
+
+      <hr style="margin:16px 0;">
+      <p style="font-size:14px;font-weight:700;margin-bottom:8px;">⏱️ Batch Timer Set करें</p>
+      <input id="timerLabel" type="text" placeholder="बैनर टेक्स्ट (जैसे 🎉 नया Batch शुरू हो रहा है)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <input id="timerDateTime" type="datetime-local" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="setBatchTimer()">Timer Set करें</button>
+      <p id="timerSetMsg" style="font-size:13px;margin-top:8px;"></p>
+
+      <hr style="margin:16px 0;">
+      <p style="font-size:14px;font-weight:700;margin-bottom:8px;">📅 Batch Schedule Set करें</p>
+      <input id="schedBatchNo" type="text" placeholder="Batch No. (जैसे Batch 1)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <input id="schedDate" type="date" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <input id="schedTime" type="time" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="setBatchSchedule()">Set/Update करें</button>
+      <p id="schedSetMsg" style="font-size:13px;margin-top:8px;"></p>
+
+      <hr style="margin:16px 0;">
+      <p style="font-size:14px;font-weight:700;margin-bottom:8px;">🔧 System Check — Resume / Drive / Mail की जाँच</p>
+      <p style="font-size:12px;color:#596579;margin:0 0 8px;">देखें कि Candidate का Resume Drive में Save हो पाएगा या नहीं, कितने Resume Backup में रुके हैं, और आज की Mail Quota कितनी बची है।</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="ekvSysCheck()">🔧 जाँच करें</button>
+        <button class="btn" style="background:#f1f4f9;border:1px solid #cfd6e0;color:#0B1F3A;" onclick="ekvSysSync()">🔄 रुके Resume अभी Drive में भेजें</button>
+      </div>
+      <div id="ekvSysBox" style="margin-top:10px;font-size:13px;"></div>
+
+      <hr style="margin:16px 0;">
+      <p style="font-size:14px;font-weight:700;margin-bottom:8px;">👤 Staff Profiles — Approve / ID Card / Recovery / शिकायतें</p>
+      <p style="font-size:12px;color:#596579;margin:0 0 8px;">Staff अपनी Profile + Documents भेजते हैं; आप Documents देखकर Approve करें। Approve के बाद ही उनका ID Card बनता है और Commission "Hold" से खुलता है।</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="sfAdminLoad()">👥 Profiles</button>
+        <button class="btn" style="background:#f1f4f9;border:1px solid #cfd6e0;color:#0B1F3A;" onclick="sfAdminRecovery()">🔑 Recovery Requests</button>
+        <button class="btn" style="background:#f1f4f9;border:1px solid #cfd6e0;color:#0B1F3A;" onclick="sfAdminComplaints()">🚨 शिकायतें</button>
+      </div>
+      <div id="sfAdminBox" style="margin-top:10px;font-size:13px;"></div>
+
+      <hr style="margin:16px 0;">
+      <p style="font-size:14px;font-weight:700;margin-bottom:8px;">⭐ Reviews — Approve / Reject (Admin के control में)</p>
+      <p style="font-size:12px;color:#596579;margin:0 0 8px;">Candidate / Company के Review पहले यहाँ आते हैं। "Approve" दबाने पर ही Home पेज पर सबको दिखते हैं।</p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="rvAdminLoad()">देखें / Refresh करें</button>
+      <div id="rvAdminBox" style="margin-top:10px;font-size:13px;"></div>
+
+      <hr style="margin:16px 0;">
+      <p style="font-size:14px;font-weight:700;margin-bottom:8px;">🛡️ App Scan — Website की जाँच</p>
+      <p style="font-size:12px;color:#596579;margin:0 0 8px;">वेबसाइट की फ़ाइलों में बदलाव, अनजान बाहरी Script और Security सेटिंग्स की जाँच। (सुझाव: हफ़्ते में एक बार, या कुछ अजीब दिखे तब।)</p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="ekvScanRun()">🛡️ अभी Scan करें</button>
+      <div id="ekvScanOut" style="margin-top:10px;font-size:13px;"></div>
+
+      <hr style="margin:16px 0;">
+      <p style="font-size:14px;font-weight:700;margin-bottom:8px;">💳 Payment Log — किसने Payment किया</p>
+      <p style="font-size:12px;color:#596579;margin:0 0 8px;">हर Razorpay Payment यहां दर्ज होता है: Payer का नाम / Mobile / Email, किस ID से मिला, और Result।</p>
+      <select id="payLogLimit" style="width:100%;padding:9px;margin-bottom:8px;border:1px solid #bbb;border-radius:8px"><option value="200">पिछली 200 Payments</option><option value="1000">पिछली 1000 Payments</option><option value="5000">पिछली 5000 Payments (Excel के लिए)</option></select>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="payLogLoad()">देखें / Refresh करें</button>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:10px 0 0;"><input type="checkbox" id="payLogOnlyBad" onchange="payLogRender()"> सिर्फ़ वे जिनकी पहचान नहीं हुई / जांच चाहिए</label>
+      <div id="adminPayLog" style="margin-top:10px;font-size:13px;"></div>
+      <button id="payLogDownloadBtn" class="btn" style="background:#2ecc71;color:#fff;width:100%;justify-content:center;margin-top:8px;display:none;" onclick="payLogDownload()">⬇️ Payment Log Excel Download करें</button>
+
+      <hr style="margin:16px 0;">
+      <p style="font-size:14px;font-weight:700;margin-bottom:8px;">👤 Staff Performance (तारीख / Month के हिसाब से)</p>
+      <div class="sp-range">
+        <div class="sp-row"><label>से (Date)<input type="date" id="staffFrom"></label><label>तक (Date)<input type="date" id="staffTo"></label></div>
+        <div class="sp-row"><label>या पूरा Month चुनें<input type="month" id="staffMonth" onchange="staffRangeFromMonth('staff')"></label></div>
+        <div class="sp-quick"><button type="button" onclick="staffRangeQuick('staff','this')">इस महीने</button><button type="button" onclick="staffRangeQuick('staff','last')">पिछला महीना</button><button type="button" onclick="staffRangeQuick('staff','all')">सारा Data</button></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="loadStaffPerformance()">देखें / Refresh करें</button>
+      <p id="staffPerfRange" style="font-size:13px;font-weight:700;margin:12px 0 4px;"></p>
+      <p id="staffPerfNote" style="font-size:12px;color:#a35c00;margin:0 0 6px;"></p>
+      <div id="staffPerfTable" style="overflow-x:auto;margin-top:8px;font-size:13px;"></div>
+      <div id="staffPerfDetail" style="font-size:13px;"></div>
+      <button id="staffPerfDownloadBtn" class="btn" style="background:#2ecc71;color:#fff;width:100%;justify-content:center;margin-top:10px;display:none;" onclick="downloadStaffPerformance()">⬇️ Excel Download करें (Summary + Detail)</button>
+
+      <hr style="margin:16px 0;">
+      <p style="font-size:14px;font-weight:700;margin-bottom:6px;">💰 Staff Payment (Commission)</p>
+      <p style="font-size:12px;color:#596579;margin:0 0 8px;">सिर्फ़ तब गिना जाता है जब Company या Training Candidate ने सच में Payment किया हो। Company का ₹99/Post, हर Candidate का ₹29 और Training Candidate की ₹99 Fee उसी Staff को जाती है जिसकी ID से वह आया था — Staff को आधा, बचे का आधा उसके 01 को (अगर वह किसी की Team में है), और बाकी Admin को। ऊपर के "Staff Performance" वाली तारीख/Month यहां भी लागू होती है।</p>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="loadStaffCommission()">देखें / Refresh करें</button>
+      <p id="commRange" style="font-size:13px;font-weight:700;margin:12px 0 4px;"></p>
+      <div id="commTotals"></div>
+      <div id="commTable" style="margin-top:8px;"></div>
+      <div id="commDetail" style="font-size:13px;"></div>
+      <button id="commDownloadBtn" class="btn" style="background:#2ecc71;color:#fff;width:100%;justify-content:center;margin-top:10px;display:none;" onclick="downloadStaffCommission()">⬇️ Payment हिसाब Excel Download करें</button>
+    </div>
+  </div>
+</div>
+
+<script src="version.js"></script>
+<script src="app.js"></script>
+<script src="address-admin.js"></script>
+<script src="admin-v35.js"></script>
+<script src="party-admin.js"></script>
+<script src="rent-admin.js"></script>
+<script src="ads.js"></script>
+<script src="company-form.js"></script>
+<script src="admin-extra.js"></script>
+<script src="admin-tabs.js"></script>
+<script src="staff-payout.js"></script>
+<script src="push.js"></script>
+<script src="ekv-files.js"></script>
+<script src="reviews.js"></script>
+<script src="staff-profile-admin.js"></script>
+<script src="ekv-scan.js"></script>
+<script src="company-details.js"></script>
+<script src="payment-log.js"></script>
+<script src="receipt.js"></script>
+<script src="staff-pay.js"></script>
+<script src="staff-team.js"></script>
+<script src="staff-outreach.js"></script>
+<script src="staff-link-admin.js"></script>
+<script src="visit-admin.js"></script>
+<script src="repair-admin.js"></script>
+<script src="site-controls.js" defer></script>
+<script>(function(){var go=function(){var d=document.getElementById("adminPanelSection");if(!d||typeof adminAutoLogin!=="function")return;adminAutoLogin().then(function(ok){if(!ok&&typeof adminInit==="function")adminInit();});};if(document.readyState==="complete")go();else window.addEventListener("load",go);})();</script>
+<script>function ekvPrintBreach(){var w=window.open("","_blank");if(!w)return;var h=document.getElementById("breachDoc").cloneNode(true);var b=h.querySelector("button");if(b)b.remove();w.document.write("<html><head><meta charset=utf-8><title>Data Breach Process</title></head><body style=\"font-family:Arial;margin:28px;line-height:1.6\"><h2>EkVeera — Data Breach Process</h2>"+h.innerHTML+"<p>तारीख़: ________ &nbsp; घटना: ______________________ &nbsp; हस्ताक्षर: ________</p></body></html>");w.document.close();setTimeout(function(){w.print();},400);}</script>
+</body>
+</html>

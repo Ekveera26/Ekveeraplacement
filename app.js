@@ -1360,6 +1360,8 @@ var EKV_ADM_SEP = '\u00a7\u00a7';   // Password + §§ + 2FA-Token (Server dono 
   if (params.get('admin') === '1' && panel) {
     panel.style.display = 'block';
     adminAutoLogin().then(function (done) { if (!done) adminInit(); });
+  } else if (params.get('admin') === '1' && !panel && !/admin\.html$/.test(location.pathname)) {
+    location.replace('admin.html');   // Admin ab alag page (admin.html) par hai — purana ?admin=1 Link bhi wahin le jaata hai
   }
 })();
 
@@ -1387,9 +1389,11 @@ function adminLogin() {
     msgEl.textContent = __t('Password डालें।');
     return;
   }
+  const idEl = document.getElementById('adminLoginId'), adminId = idEl ? idEl.value.trim() : '';   // admin.html par ID bhi maangi jaati hai
+  if (idEl && !adminId) { msgEl.style.color = 'red'; msgEl.textContent = __t('Admin ID डालें।'); return; }
   msgEl.style.color = '#333';
   msgEl.textContent = __t('जांचा जा रहा है...');
-  vcSecurePost({ action: 'verifyadmin', password: password })
+  vcSecurePost(idEl ? { action: 'verifyadmin', password: password, adminId: adminId } : { action: 'verifyadmin', password: password })
     .then(data => {
       if (data.status === 'ok') {
         adminEnterPanel(password, '', data, adminKeepWanted());

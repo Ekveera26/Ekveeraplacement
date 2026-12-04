@@ -5,7 +5,7 @@
     storageBucket: 'ekveera-b3d43.firebasestorage.app', messagingSenderId: '895967431456', appId: '1:895967431456:web:43d55f20183e1db20c6545' };
   var VAPID = 'BHQhaZZ0kkGaUir5WSPAuDNtrCgKKa8bXXMdVhfk08uRCsvYf1EH2eHecAgR39t6ylCDdiVTG7Rg_JuGZSxAA2s';
   var SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
-  var ADMIN = /placement\.html/i.test(location.pathname) && /[?&]admin=1/.test(location.search);   // v20: Candidate/Company भी Placement पेज पर अपनी सूचना चालू कर सकें
+  var ADMIN = (/placement\.html/i.test(location.pathname) && /[?&]admin=1/.test(location.search)) || /(^|\/)admin\.html$/i.test(location.pathname);   // v20: Candidate/Company भी Placement पेज पर अपनी सूचना चालू कर सकें
   var KEY = 'ekv_push_v1';
   function $(id) { return document.getElementById(id); }
   function T(s) { try { return typeof __t === 'function' ? __t(s) : s; } catch (e) { return s; } }

@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var T = function (s) { return typeof __t === 'function' ? __t(s) : s; };
-  var isAdmin = /[?&]admin=1/.test(location.search);
+  var isAdmin = /[?&]admin=1/.test(location.search) || /(^|\/)admin\.html$/i.test(location.pathname);   // Admin ka alag page (admin.html) 'kaam chal raha hai' me bhi khula rahe
   var C = null, timer = null;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
