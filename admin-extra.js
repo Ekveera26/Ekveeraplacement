@@ -85,6 +85,9 @@
         '<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="axAdsOpen()">📣 Advertisement खोलें</button><div id="axAdsRoot" style="margin-top:10px;font-size:13.5px"></div>') +
       sec('axPo', '💸 Staff Payout — भुगतान / Advance (Manual + System + Excel File)', 'Staff को PhonePe/Cash/Bank से पैसे दिए तो यहाँ दर्ज करें — "बाकी" अपने-आप घटेगा और Staff को भी दिखेगा। Advance दर्ज करने पर वह कुल में से कटकर बाकी दिखता है। (System पैसा नहीं भेजता — सिर्फ़ हिसाब दर्ज करता है।)',
         '<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="poLoad()">🔄 ' + T('Staff का हिसाब दिखाएँ') + '</button><div id="poRoot" style="margin-top:10px"></div>') +
+      sec('axFind', '🔎 खोज — कितनी Company / Candidate आईं (पूरी List + Search)', 'Company, Candidate या Training Candidate चुनें — खाली छोड़ने पर पूरी List आती है; Search में नाम, Mobile, ID, शहर, Skill कुछ भी लिखें। प्रकार (Skill / शहर / Industry) पर दबाकर छाँट सकते हैं। Excel भी निकलती है।',
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><button type="button" class="btn btn-primary" data-fk="company" onclick="axFindLoad(\'company\')">🏢 Company</button><button type="button" class="btn btn-primary" data-fk="candidate" onclick="axFindLoad(\'candidate\')">📄 Candidate</button><button type="button" class="btn btn-primary" data-fk="training" onclick="axFindLoad(\'training\')">🎓 Training Candidate</button></div>' +
+        '<input id="axFindQ" type="search" placeholder="🔍 खोजें — नाम / Mobile / ID / शहर / Skill" style="width:100%;padding:9px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px" autocomplete="off" oninput="axFindDraw()"><div id="axFindOut" style="font-size:13.5px"></div>') +
       sec('axApr', '✅ Approvals — जहाँ Admin की मंज़ूरी चाहिए (एक ही List)', 'Staff Profile, Staff की Edit Request, नया Phone/Login, Karigar की मंज़ूरी — सब यहीं। ID याद रखने या Box में भरने की ज़रूरत नहीं, बस बटन दबाएँ।',
         '<button class="btn btn-primary" style="width:100%;justify-content:center" onclick="axApprovals()">🔄 List दिखाएँ</button><div id="axAprOut" style="margin-top:10px;font-size:13.5px"></div>') +
       sec('axEnq', '📨 Enquiries — कितनी Enquiry आईं', 'Help पेज के Enquiry Form से जो भी आई, यहाँ दिखती है (नई पहले)।',
@@ -240,6 +243,55 @@
     out.innerHTML = '<div style="padding:10px;background:#eef6ff;border-radius:8px;margin-bottom:8px;line-height:1.7"><b>' + esc(T('कुल Register:')) + ' ' + c.total + '</b><br>Training ' + c.training + ' · Placement ' + c.placement + ' · For Rent ' + c.rent + ' · Home Service ' + c.home + ' · Tution ' + c.tution + '</div>' +
       (d.items.length ? '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:#f1f4f9"><th style="text-align:left;padding:6px">ID</th><th style="text-align:left;padding:6px">' + esc(T('नाम')) + '</th><th style="text-align:left;padding:6px">Mobile</th><th style="text-align:left;padding:6px">' + esc(T('किसके लिए')) + '</th></tr>' +
         d.items.map(function (x) { return '<tr style="border-bottom:1px solid #eef1f5"><td style="padding:6px">' + esc(x.regId) + '</td><td style="padding:6px">' + esc(x.name) + '</td><td style="padding:6px">' + esc(x.mobile) + '</td><td style="padding:6px">' + esc(x.interests) + '</td></tr>'; }).join('') + '</table></div>' : '<p>' + esc(T('अभी कोई नहीं।')) + '</p>');
+  };
+
+
+  /* ---------- 🔎 खोज: Company / Candidate की पूरी List, ginti, prakar-wise, Excel ---------- */
+  var FIND = { kind: '', cols: [], rows: [], chip: null, loading: false };
+  var FIND_CHIPS = { company: ['industry type', 'city', 'job category'], candidate: ['key skills', 'city', 'job type'], training: ['city', 'qualification'] };
+  var FIND_NAMES = { company: 'Company', candidate: 'Candidate', training: 'Training Candidate' };
+  function fnd(cols, k) { var i = -1; cols.forEach(function (c, j) { if (i < 0 && String(c).toLowerCase().replace(/\s+/g, ' ').trim() === k) i = j; }); return i; }
+  window.axFindLoad = async function (kind) {
+    var out = document.getElementById('axFindOut'); if (!out || FIND.loading) return;
+    FIND.loading = true; FIND.chip = null; out.style.color = '#333'; out.textContent = T('⏳ आ रहा है...');
+    var d = await call({ action: 'adminfind', kind: kind });
+    FIND.loading = false;
+    if (!d || d.status !== 'ok') { out.style.color = 'red'; out.textContent = (d && d.message) || T('List नहीं आ पाई।'); return; }
+    FIND.kind = kind; FIND.cols = d.columns || []; FIND.rows = d.rows || [];
+    document.querySelectorAll('[data-fk]').forEach(function (b) { b.style.opacity = b.getAttribute('data-fk') === kind ? '1' : '.6'; });
+    axFindDraw();
+  };
+  function findRows() {
+    var q = String((document.getElementById('axFindQ') || {}).value || '').toLowerCase().trim(), ch = FIND.chip;
+    return FIND.rows.filter(function (r) {
+      if (ch) { var v = String(r[ch.i] || ''); if (ch.tok) { if (v.split(/[,;\/]+/).map(function (x) { return x.trim().toLowerCase(); }).indexOf(ch.v.toLowerCase()) < 0) return false; } else if (v.trim().toLowerCase() !== ch.v.toLowerCase()) return false; }
+      return !q || r.join(' ').toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  window.axFindChip = function (i, v, tok) { var same = FIND.chip && FIND.chip.i === i && FIND.chip.v === v; FIND.chip = same ? null : { i: i, v: v, tok: !!tok }; axFindDraw(); };
+  window.axFindDraw = function () {
+    var out = document.getElementById('axFindOut'); if (!out) return;
+    if (!FIND.kind) { out.innerHTML = '<span style="color:#596579">' + esc(T('ऊपर से Company / Candidate चुनें।')) + '</span>'; return; }
+    var rows = findRows(), nm = FIND_NAMES[FIND.kind], h = '<div style="padding:10px;background:#eef6ff;border-radius:8px;margin-bottom:8px;line-height:1.7"><b>' + esc(T('कुल')) + ' ' + esc(nm) + ': ' + FIND.rows.length + '</b> &nbsp;·&nbsp; ' + esc(T('इस Search में:')) + ' <b>' + rows.length + '</b></div>';
+    FIND_CHIPS[FIND.kind].forEach(function (k) {
+      var i = fnd(FIND.cols, k); if (i < 0) return;
+      var tok = k === 'key skills', cnt = {};
+      FIND.rows.forEach(function (r) { var v = String(r[i] || '').trim(); if (!v) return; (tok ? v.split(/[,;\/]+/) : [v]).forEach(function (x) { x = x.trim(); if (x) { var key = x.toLowerCase(); cnt[key] = cnt[key] || { n: 0, v: x }; cnt[key].n++; } }); });
+      var list = Object.keys(cnt).map(function (x) { return cnt[x]; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 18);
+      if (!list.length) return;
+      h += '<div style="margin:6px 0"><b style="font-size:12.5px">' + esc(FIND.cols[i]) + ':</b> ' + list.map(function (x) { var on = FIND.chip && FIND.chip.i === i && FIND.chip.v.toLowerCase() === x.v.toLowerCase(); return '<button type="button" onclick="axFindChip(' + i + ',' + esc(JSON.stringify(x.v)).replace(/&quot;/g, '&quot;') + ',' + (tok ? 1 : 0) + ')" style="padding:3px 9px;margin:2px 4px 2px 0;border-radius:14px;border:1px solid ' + (on ? '#1b7f3b' : '#cfd6e0') + ';background:' + (on ? '#1b7f3b;color:#fff' : '#fff') + ';font-size:12.5px;cursor:pointer">' + esc(x.v) + ' (' + x.n + ')</button>'; }).join('') + '</div>';
+    });
+    h += '<button type="button" class="btn btn-primary" style="margin:6px 0" onclick="axFindXlsx()">⬇️ Excel (यही List)</button>' + (FIND.chip ? ' <button type="button" class="btn" onclick="axFindChip(' + FIND.chip.i + ',' + esc(JSON.stringify(FIND.chip.v)) + ',0)">✖ ' + esc(T('छँटाई हटाएँ')) + '</button>' : '');
+    var show = rows.slice(0, 300);
+    h += '<div style="overflow-x:auto;max-height:480px;overflow-y:auto"><table style="border-collapse:collapse;font-size:12.5px;min-width:100%"><tr>' + FIND.cols.map(function (c) { return '<th style="text-align:left;padding:5px 8px;background:#f1f4f9;position:sticky;top:0;white-space:nowrap">' + esc(c) + '</th>'; }).join('') + '</tr>' +
+      (show.map(function (r) { return '<tr style="border-bottom:1px solid #eef1f5">' + r.map(function (v) { return '<td style="padding:5px 8px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis">' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') || '<tr><td style="padding:10px;color:#596579" colspan="' + (FIND.cols.length || 1) + '">' + esc(T('कोई नहीं मिला।')) + '</td></tr>') + '</table></div>' +
+      (rows.length > show.length ? '<p style="font-size:12px;color:#596579">' + esc(T('स्क्रीन पर पहले 300 दिख रही हैं — पूरी List के लिए Excel निकालें।')) + '</p>' : '');
+    out.innerHTML = h;
+  };
+  window.axFindXlsx = function () {
+    var rows = findRows(); if (!rows.length) { alert(T('पहले List आने दीजिए (कम-से-कम 1 नतीजा)।')); return; }
+    var objs = rows.map(function (r) { var o = {}; FIND.cols.forEach(function (c, i) { o[c] = r[i]; }); return o; });
+    try { vcDownloadXlsx(objs, FIND_NAMES[FIND.kind].slice(0, 28), 'EkVeera_Khoj_' + FIND.kind); } catch (e) { alert(T('Excel नहीं बन पाई।')); }
   };
 
   /* ---------- 🧪 Admin Test ---------- */

@@ -1,8 +1,8 @@
 {
-  "made": "2026-12-04T03:35:52.253245+00:00",
+  "made": "2026-12-04T06:26:12.126727+00:00",
   "files": {
     "address-admin.js": "4f4392d67e65398c0c6283220d4510ed7dee548f3567889fb5f092b94a757e33",
-    "admin-extra.js": "5ef6721ea1693e0d731a84c51c71edf81e1dfcd83ff9d92869b61882b761853d",
+    "admin-extra.js": "a8f32db5743eb15e1c99b8453ba96a3ae68af6d90a77f949e3fc1c62aab1009d",
     "admin-v35.js": "47e1f4bafc266017b896eb18f326b94ae00b2e44a579ccafe1d92566ef3cf910",
     "ads.js": "a470d2f7c8e929acff4f64c42a3dd6de0f1aa1fbfa6fd77986872f49a9adf6ce",
     "app.js": "2354e36d5af75e94db62b22d2aaac5e03685d1b660297243d6acc1484178e8b5",
@@ -50,7 +50,7 @@
     "resume-builder.html": "ef6daf2294e20f3e1cdd596fa7cd5bb446425499c375e8364a625335f16a0551",
     "resume-builder.js": "bd1fa42751735ba365563c23e352f520efcec9ce15922db2309e6f5b4dc4b02b",
     "reviews.js": "b502dbe47aed8133d842ec2d2c551573a75554b78810bd4279e657d6d39ba54b",
-    "service-worker.js": "700f5589a39efe276bfe4bca4edaa8a6d5b2cc33b9391964faa1dafa158fb4c3",
+    "service-worker.js": "6249f3954bb887031da9f13c0a6fd307b4b4db31da470aa870ee977c283c4a47",
     "site-controls.js": "dba280fb5e6cb366ba1b9f460a980a0a7c39b9252c718b5af6f6cc86670691ae",
     "staff-link-admin.js": "5b837d3b083a5cf558c40791005a670ed9dbab3b91b7830f93b198367853c93a",
     "staff-outreach.js": "3a5e31ee5fa19ba64e81656a6b56e540ed1369a233766536ad02a44f040e8d5e",
