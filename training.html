@@ -145,6 +145,7 @@
         <a class="btn btn-primary" href="#apply">अभी Admission लें →</a>
         <a class="btn btn-whatsapp" href="https://wa.me/919766284669" target="_blank" rel="noopener">WhatsApp पर बात करें</a>
         <a class="btn btn-ghost" href="#course">कोर्स देखें</a>
+        <a class="btn" href="#book" style="background:#C0392B;color:#fff;border:0;font-weight:800;">📕 Training नहीं चाहिए? ₹29 की Book</a>
       </div>
     </div>
 
@@ -195,6 +196,55 @@
       <div><strong>Live Classes</strong><span>Daily Online Session</span></div>
       <div><strong>₹99</strong><span>Affordable Course Fee</span></div>
       <div><strong>Placement Support</strong><span>Interview Guidance</span></div>
+    </div>
+  </div>
+</section>
+<section id="book" class="bk-sec">
+  <div class="container">
+    <div class="bk-card reveal">
+      <span class="bk-new">🔥 NEW • सिर्फ़ ₹29</span>
+      <div class="bk-head">
+        <h2>📕 Training नहीं लेनी? सीधे Call Center में काम करना है?</h2>
+        <p>हमारी <strong>15 दिन की Advance Call Center Book</strong> सिर्फ़ <strong>₹29</strong> में पाएँ — दिन-दर-दिन चैप्टर, स्क्रिप्ट, Interview के 20 सवाल-जवाब, शब्दावली और Checklist। <strong>Hindi या English</strong> — जो आपको चाहिए वही चुनें।</p>
+      </div>
+      <div class="bk-stats" id="bkStats" aria-live="polite">
+        <span>👥 <b id="bkDone">–</b> लोग Book Download कर चुके हैं</span>
+        <span>⬇️ अभी <b id="bkNow">–</b> लोग Download कर रहे हैं</span>
+        <button type="button" id="bkStatBtn" class="bk-stbtn" aria-label="गिनती अपडेट करें">🔄 अपडेट</button>
+      </div>
+      <div id="bkStepForm">
+        <div class="bk-langs" role="radiogroup" aria-label="Book की भाषा">
+          <label class="bk-lang"><input type="radio" name="bkLang" value="hi" checked><span><img src="book/cover-hi.jpg" alt="EkVeera Call Center Book — हिंदी" loading="lazy" width="120" height="170"><b>📘 हिंदी Book</b></span></label>
+          <label class="bk-lang"><input type="radio" name="bkLang" value="en"><span><img src="book/cover-en.jpg" alt="EkVeera Call Center Book — English" loading="lazy" width="120" height="170"><b>📗 English Book</b></span></label>
+        </div>
+        <div class="bk-fields">
+          <input id="bkName" type="text" maxlength="60" placeholder="आपका नाम" autocomplete="name">
+          <input id="bkMobile" type="tel" inputmode="numeric" maxlength="15" placeholder="10 अंकों का Mobile Number" autocomplete="tel">
+        </div>
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true"><label>Website<input type="text" id="bkWebsite" tabindex="-1" autocomplete="off"></label></div>
+        <button type="button" id="bkPayBtn" class="btn btn-primary bk-btn">💳 ₹29 Pay करें और Book पाएँ</button>
+        <ul class="bk-points">
+          <li>पहले ₹29 का Payment (Razorpay — UPI / Card / NetBanking), उसके बाद ही Download खुलता है।</li>
+          <li>Book एक Order से <strong>सिर्फ़ एक बार</strong> Download होती है — इसलिए Download अपने मोबाइल/लैपटॉप में सुरक्षित रख लें।</li>
+          <li>यह सिर्फ़ पढ़ने की Book है; Live Class और Placement सहयोग चाहिए तो ऊपर वाला Training Admission लें।</li>
+        </ul>
+      </div>
+      <div id="bkStepPay" hidden>
+        <p class="bk-info">⏳ Payment का इंतज़ार है… नीचे वाला बटन दबाकर ₹29 Pay करें। Payment होते ही यह पेज अपने-आप आगे बढ़ जाएगा (पेज बंद न करें)।</p>
+        <a id="bkPayLink" class="btn btn-primary bk-btn" href="#" target="_blank" rel="noopener">💳 Razorpay पर ₹29 Pay करें</a>
+        <button type="button" id="bkCheckBtn" class="btn bk-btn2">🔄 Payment हो गया? जाँचें</button>
+      </div>
+      <div id="bkStepDl" hidden>
+        <p class="bk-ok">✅ Payment मिल गया! आपकी <span id="bkLangName"></span> Book तैयार है।</p>
+        <button type="button" id="bkDlBtn" class="btn btn-primary bk-btn">⬇️ Book Download करें (सिर्फ़ एक बार)</button>
+        <p class="bk-warn">⚠️ Download एक ही बार मिलता है। बटन दबाने के बाद फ़ाइल अपने फ़ोन/कंप्यूटर में Save होने दें।</p>
+      </div>
+      <div id="bkStepDone" hidden>
+        <p class="bk-ok">🎉 Book Download हो गई! फ़ाइल आपके Downloads में है। आपका धन्यवाद — सीखिए, अभ्यास कीजिए, और नौकरी की तरफ़ बढ़िए।</p>
+        <p class="bk-warn">इस Order से दोबारा Download नहीं होगा। दूसरी Book के लिए नया Order करें।</p>
+        <button type="button" id="bkNewBtn" class="btn bk-btn2">नया Order करें</button>
+      </div>
+      <p id="bkMsg" class="bk-msg" role="status"></p>
     </div>
   </div>
 </section>
@@ -636,6 +686,7 @@
 <script src="receipt.js"></script>
 <script src="training-attendance.js"></script>
 <script src="training-address.js"></script>
+<script src="book.js"></script>
 <script src="reviews.js"></script>
 <script src="push.js" defer></script>
 <script src="site-controls.js" defer></script>
