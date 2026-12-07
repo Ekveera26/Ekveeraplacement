@@ -239,7 +239,8 @@
       b.innerHTML = '<span>' + T[0] + '</span><button type="button" class="lh-en">' + T[1] + '</button><button type="button" class="lh-x" aria-label="Close">✕</button>';
       b.querySelector('.lh-en').onclick = function () { setLang(to); };
       b.querySelector('.lh-x').onclick = function () { try { localStorage.setItem('ekveera_lang_hint', '1'); } catch (e) {} b.remove(); };
-      document.body.insertBefore(b, document.body.firstChild);
+      var sk = document.body.querySelector('.skip-link');   // v56 (Audit): Skip-link हमेशा सबसे पहला Tab रहे
+      if (sk && sk.nextSibling) document.body.insertBefore(b, sk.nextSibling); else document.body.insertBefore(b, document.body.firstChild);
     } catch (e) {}
   }
 

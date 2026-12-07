@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+<script src="hardening.js"></script>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev https://script.google.com https://script.googleusercontent.com https://fcm.googleapis.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.gstatic.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev https://script.google.com https://script.googleusercontent.com https://fcm.googleapis.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.gstatic.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self' blob:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://ekveera26.github.io/Ekveeraplacement/placement.html">
 <title>Placement Services — Candidate & Company — EkVeera</title>
 <meta name="description" content="Candidates के लिए Job Search, Companies के लिए Candidate Search — EkVeera Placement & Services।">
 
@@ -35,7 +37,7 @@
 <script src="swipe-nav.js" defer></script>
 <script src="help-note.js" defer></script>
 <script src="trust-notes.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
 <style>
 /* Company Benefits Form */
 .cf-mode{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -80,6 +82,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header>
   <div class="container nav">
     <a href="index.html" class="brand" style="text-decoration:none;" title="EkVeera Placement & Services">
@@ -151,6 +154,8 @@
   <a href="staff-profile.html" onclick="toggleMobileMenu()">👤 Staff Profile</a>
 </div>
 </header>
+<main id="main" tabindex="-1">
+<h1 class="sr-only">Placement Services — Candidate &amp; Company — EkVeera</h1>
 <div class="page-heading">EkVeera Job Placement<small>Candidate &amp; Company — Free Search</small></div>
 <section>
   <div class="container">
@@ -456,6 +461,7 @@
     <div class="rv-wrap"><div class="rv-sum" id="rvSum"></div><div class="rv-list" id="rvList" data-group="placement"><p class="rv-empty">⏳ Review आ रहे हैं...</p></div></div>
   </div>
 </section>
+</main>
 <footer>
   <div class="container">
     <div class="foot-grid">

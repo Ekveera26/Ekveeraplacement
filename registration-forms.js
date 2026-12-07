@@ -35,6 +35,7 @@
           { k: 'key skills', l: __t('मुख्य Skills'), t: 'text', req: 1, max: 200, ph: __t('जैसे: MS Excel, Typing, Communication'), full: 1 }
         ]],
         [__t('💼 कैसी Job चाहिए'), [
+          { k: 'job category', l: __t('Trade / काम का प्रकार (किस तरह की Job चाहिए)'), t: 'select', req: 1, opts: CATEGORY },
           { k: 'job description', l: __t('कैसी Job / कौन सा काम चाहिए'), t: 'textarea', max: 300, ph: __t('जैसे: Computer Operator, Tele Caller, Office Boy...'), full: 1 },
           { k: 'salary range (₹)', l: __t('उम्मीद की Salary'), t: 'select', opts: SALARY_CAND },
           { k: 'job type', l: __t('Job का प्रकार'), t: 'select', opts: JOBTYPE }
@@ -297,6 +298,12 @@
         '<label class="rf-agree-ck"><input type="checkbox" id="rf_agree"><span>' + esc(__t('मैंने Company Service Agreement की शर्तें पढ़ ली हैं और स्वीकार करता/करती हूं।')) + ' <i style="color:#c0392b;font-style:normal">*</i></span></label>';
       box.appendChild(ag);
     }
+    if ((name === 'candidate' || name === 'training') && !editCtx) {      // v56 (Audit / DPDP): 18 से कम उम्र पर अभिभावक की सहमति
+      var gw = el('label', 'rf-consent'); gw.id = 'rf_guardian_wrap'; gw.style.display = 'none';
+      gw.innerHTML = '<input type="checkbox" id="rf_guardian"><span>' + esc(__t('मैं 18 वर्ष से कम उम्र का/की हूँ और मेरे माता-पिता / अभिभावक ने मेरी जानकारी देने की सहमति दी है।')) + ' <i style="color:#c0392b;font-style:normal">*</i></span>';
+      box.appendChild(gw);
+      var ag0 = $('rf_age'); if (ag0) { var tg = function () { var n = Number(ag0.value); gw.style.display = (n > 0 && n < 18) ? 'flex' : 'none'; }; ag0.addEventListener('input', tg); ag0.addEventListener('change', tg); }
+    }
     var cons = el('label', 'rf-consent'); cons.innerHTML = '<input type="checkbox" id="rf_consent"><span>' + esc(cfg.consent) + ' <i style="color:#c0392b;font-style:normal">*</i></span>'; box.appendChild(cons);
     var acts = el('div', 'rf-actions');
     var sb = el('button', 'btn btn-primary', editCtx ? __t('💾 बदलाव सेव करें') : __t('✅ जमा करें')); sb.type = 'button'; sb.id = 'rfSubmit'; sb.style.cssText = 'flex:1;min-width:200px;justify-content:center;'; sb.onclick = submit;
@@ -371,6 +378,11 @@
     else if (submitKey) params.submitKey = submitKey;
     if (firstBad) { setMsg(__t('कृपया लाल निशान वाली जानकारी ठीक करें।'), false); firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (cur === 'company' && !editCtx && $('rf_agree') && !$('rf_agree').checked) { setMsg(__t('आगे बढ़ने के लिए Company Service Agreement पढ़कर उसकी सहमति (✔) पर टिक करें।'), false); $('rf_agree').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    var gwEl = $('rf_guardian_wrap'), ageEl = $('rf_age');
+    if (gwEl && ageEl && Number(ageEl.value) > 0 && Number(ageEl.value) < 18) {
+      if (!$('rf_guardian').checked) { setMsg(__t('18 वर्ष से कम उम्र के लिए माता-पिता / अभिभावक की सहमति (✔) ज़रूरी है।'), false); gwEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      params['guardian consent'] = 'yes';
+    }
     if (!$('rf_consent').checked) { setMsg(__t('आगे बढ़ने के लिए नीचे सहमति (✔) पर टिक करें।'), false); $('rf_consent').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     params.consent = 'yes'; params.website = $('rf_website').value; params.elapsed = String(Math.round((Date.now() - openedAt) / 1000));
 

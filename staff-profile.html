@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+<script src="hardening.js"></script>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev https://script.google.com https://script.googleusercontent.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev https://script.google.com https://script.googleusercontent.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self' blob:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="robots" content="noindex, nofollow">
@@ -26,9 +27,10 @@
 <script src="swipe-nav.js" defer></script>
 <script src="help-note.js" defer></script>
 <script src="trust-notes.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header>
   <div class="container nav">
     <a href="index.html" class="brand" style="text-decoration:none;" title="EkVeera Placement & Services">
@@ -100,6 +102,7 @@
   <a href="staff-profile.html" onclick="toggleMobileMenu()">👤 Staff Profile</a>
 </div>
 </header>
+<main id="main" tabindex="-1">
 <section style="background:linear-gradient(135deg,#0B1F3A,#17406b);color:#fff;padding:40px 0 26px;">
   <div class="container" style="max-width:900px;text-align:center;">
     <span class="eyebrow" style="color:#9fd3ff;">Staff Profile</span>
@@ -230,6 +233,7 @@
 
   </div>
 </section>
+</main>
 <footer>
   <div class="container">
     <div class="foot-grid">

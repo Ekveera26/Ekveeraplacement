@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /test-mode.html
+Disallow: /staff-profile.html
+
+Sitemap: https://ekveera26.github.io/Ekveeraplacement/sitemap.xml

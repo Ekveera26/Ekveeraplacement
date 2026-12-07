@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+<script src="hardening.js"></script>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev https://script.google.com https://script.googleusercontent.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.workers.dev https://script.google.com https://script.googleusercontent.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; worker-src 'self'; manifest-src 'self' blob:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://ekveera26.github.io/Ekveeraplacement/">
 <title>EkVeera Training Center — Call Center Training & Placement Services</title>
 <meta name="description" content="EkVeera Placement & Services — Call Center Training और Job Placement, दोनों एक ही जगह। घर बैठे सीखें, Job पाएं।">
 
@@ -35,9 +37,11 @@
 <script src="swipe-nav.js" defer></script>
 <script src="help-note.js" defer></script>
 <script src="trust-notes.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EmploymentAgency", "name": "EkVeera Placement & Services", "url": "https://ekveera26.github.io/Ekveeraplacement/", "telephone": "+91-9766284669", "email": "ekveeraplacement26@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "Vivek Nagar, Rewa Road", "addressLocality": "Maihar", "addressRegion": "Madhya Pradesh", "postalCode": "485771", "addressCountry": "IN"}, "areaServed": "IN", "knowsLanguage": ["hi", "en", "gu", "mr"]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header>
   <div class="container nav">
     <a href="index.html" class="brand" style="text-decoration:none;" title="EkVeera Placement & Services">
@@ -109,6 +113,7 @@
   <a href="staff-profile.html" onclick="toggleMobileMenu()">👤 Staff Profile</a>
 </div>
 </header>
+<main id="main" tabindex="-1">
 
 <section class="hero hero-home">
   <div class="container" style="text-align:center;max-width:760px;">
@@ -147,6 +152,16 @@
     </div></div>
   </div>
 </div>
+<section id="board" class="bd-sec">
+  <div class="container">
+    <div class="section-head reveal" style="max-width:none;text-align:center;margin:0 auto 22px;">
+      <span class="eyebrow">LIVE BOARD</span>
+      <h2>अभी कहाँ कितने पद खाली हैं</h2>
+      <p>Trade के हिसाब से खाली पद, Company की संख्या और जगह — और जिनके लिए Candidate उपलब्ध हैं। पद भरते ही गिनती अपने-आप घट जाती है।</p>
+    </div>
+    <div id="ekvBoard"></div>
+  </div>
+</section>
 <section id="services" style="background:var(--paper);border-top:1px solid var(--line);">
   <div class="container">
     <div class="section-head reveal" style="max-width:none;text-align:center;margin:0 auto 34px;">
@@ -289,6 +304,7 @@
     </div>
   </div>
 </section>
+</main>
 <footer>
   <div class="container">
     <div class="foot-grid">
@@ -350,6 +366,7 @@
 <script src="app.js"></script>
 <script src="login-gate.js"></script>
 <script src="reviews.js"></script>
+<script src="board.js"></script>
 <script src="push.js" defer></script>
 <script src="site-controls.js" defer></script>
 <script src="biz-info.js"></script>
