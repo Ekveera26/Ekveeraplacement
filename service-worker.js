@@ -7,7 +7,7 @@
 //
 //  ⚠️ HAR NAYE DEPLOY par neeche ki VERSION line badal dein (jaise 2026-10-15-v1). Nahi bhi badli to bhi naya Content
 //     milne par App apne-aap pata laga leta hai aur Update ka sawaal puchta hai — par VERSION badalna sabse pakka hai.
-const VERSION = '2026-12-07-v56';
+const VERSION = '2026-12-08-v57b';
 const CACHE_NAME = 'ekveera-cache-' + VERSION;
 
 const PRECACHE_URLS = [
@@ -15,7 +15,7 @@ const PRECACHE_URLS = [
   './styles.css', './theme.js', './test-mode.js', './test-mode.html', './app.js', './login-gate.js', './owner-login.js', './ai-help.js', './ads.js', './i18n.js', './i18n-en.js', './i18n-gu.js', './i18n-mr.js', './staff-ref.js', './biz-info.js', './refund.html', './refund.js', './admin-v35.js', './ekv-files.js', './ekv-scan.js',
   './company-form.js', './registration-forms.js', './help-center.js', './help-more.js', './help-note.js', './trust-notes.js', './privacy.html', './terms.html', './company-agreement.html', './EkVeera_Company_Service_Agreement.pdf', './delete-data.html', './staff-link-admin.js', './visit-admin.js', './repair-admin.js', './thanks.js', './staff-profile.js', './staff-profile-admin.js',
   './reviews.js', './board.js', './hardening.js', './vendor/xlsx.full.min.js', './company-details.js', './apply-job.js', './payment-log.js', './receipt.js', './staff-pay.js', './staff-outreach.js', './optout.html',
-  './training-attendance.js', './training-address.js', './book.js', './my-ids.js', './party-admin.js', './rent-admin.js', './admin-extra.js', './admin-tabs.js', './admin.html', './address-admin.js', './for-rent.js', './home-service.js', './tution.js', './mp-loc.js', './site-controls.js', './staff-team.js', './staff-payout.js', './swipe-nav.js', './version.js', './register.js', './contractor.js', './push.js', './resume-builder.js', './docx.min.js',
+  './training-attendance.js', './training-address.js', './book.js', './leads.js', './leads-admin.js', './provider-share.js', './look-v57.css', './my-ids.js', './party-admin.js', './rent-admin.js', './admin-extra.js', './admin-tabs.js', './admin.html', './address-admin.js', './for-rent.js', './home-service.js', './tution.js', './mp-loc.js', './site-controls.js', './staff-team.js', './staff-payout.js', './swipe-nav.js', './version.js', './register.js', './contractor.js', './push.js', './resume-builder.js', './docx.min.js',
   './manifest.json', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png',
   './favicon-32.png', './favicon-64.png', './EkVeera_Agreement_Form.pdf', './EkVeera_Agreement_Form.docx'
 ];
@@ -124,7 +124,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Home Service ki zila/tehsil/gaon JSON (data/MP.json ...): pehle Internet (taaza), na mile to Cache — nayi file dalne par purani na atke
-  if (/\/data\/[A-Za-z]{2}\.json$/.test(url.pathname)) {
+  if (/\/data\/([A-Za-z]{2}|districts)\.json$/.test(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       try { const r = await fetch(req); if (r && r.ok) cache.put(req, r.clone()); return r; }

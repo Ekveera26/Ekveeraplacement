@@ -116,6 +116,7 @@
   /* ---------------- Dashboard ---------------- */
   async function loadDash(tab) {
     if (!tab && !curTab && /#ads\b/.test(location.hash || '')) tab = 'ads';          // Notification से सीधे 📣 Advertisement
+    if (!tab && !curTab && /#leads\b/.test(location.hash || '')) tab = 'leads';      // Notification से सीधे 🏠 Leads (v57)
     curTab = tab || curTab || 'profile';
     sfShow('dash'); $('dsBody').innerHTML = '<p>⏳ ...</p>';
     try {
@@ -143,6 +144,7 @@
     var ap = state.profileStatus === 'Approved', t = [['profile', '👤 Profile'], ['docs', '📎 Documents']];
     if (ap) { t.push(['card', '🪪 ID Card']); t.push(['hub', '📋 Registrations']); t.push(['visits', '👁️ Visits']); t.push(['money', '💰 Commission']); }
     t.push(['ads', '📣 Advertisement']);
+    t.push(['leads', '🏠 Leads']);
     t.push(['conduct', '📜 आचार नियम']); t.push(['pw', '🔑 Password']); t.push(['cmp', '🚨 शिकायत']);
     $('dsTabs').innerHTML = t.map(function (x) { return '<button type="button" class="sf-tab' + (curTab === x[0] ? ' on' : '') + '" onclick="sfTab(\'' + x[0] + '\')">' + esc(__t(x[1])) + '</button>'; }).join('');
   }
@@ -207,6 +209,7 @@
     else if (curTab === 'visits') renderVisits();
     else if (curTab === 'money') renderMoney();
     else if (curTab === 'ads') { b.innerHTML = ''; if (window.ekvAds) window.ekvAds.renderPosting(b, function () { return authP({}); }); else b.innerHTML = '<p>Advertisement अभी नहीं खुल सका — पेज दोबारा खोलें।</p>'; }
+    else if (curTab === 'leads') { b.innerHTML = ''; if (window.ekvLeads) window.ekvLeads.render(b, function () { return authP({}); }, false); else b.innerHTML = '<p>Leads अभी नहीं खुल सकीं — पेज दोबारा खोलें।</p>'; }
     else if (curTab === 'conduct') renderConduct();
     else if (curTab === 'pw') {
       b.innerHTML = '<h3>' + esc(__t('🔑 Password बदलें')) + '</h3><div class="sf-grid2"><label class="sf-l">' + esc(__t('पुराना Password')) + '<input id="pwOld" class="ap-i" type="password" autocomplete="current-password"></label><label class="sf-l">' + esc(__t('नया Password')) + '<input id="pwNew" class="ap-i" type="password" autocomplete="new-password"></label><label class="sf-l">' + esc(__t('नया Password दोबारा')) + '<input id="pwNew2" class="ap-i" type="password" autocomplete="new-password"></label></div><button type="button" class="btn btn-primary" onclick="sfChangePw()">' + esc(__t('Password बदलें')) + '</button><p id="pwMsg" class="sf-msg"></p><p class="sf-small">' + esc(__t('Password बदलते ही पुराने सभी Login बंद हो जाते हैं।')) + '</p>';

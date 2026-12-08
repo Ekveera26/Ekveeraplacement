@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="look-v57.css">
 <script src="theme.js"></script>
 <script src="test-mode.js"></script>
 <script src="i18n.js"></script>
@@ -115,6 +116,7 @@
 
 <main id="main" class="container rent-wrap hs-page">
 <h1 class="sr-only">EkVeera Home Service — कारीगर खोजें या कारीगर बनकर जुड़ें</h1>
+<div class="v57-banner"><h2>🏠 घर बैठे भरोसेमंद कारीगर</h2><p>AC, फ्रिज, नल, बिजली — पहले मुफ़्त बताइए, हम आपके इलाक़े के जाँचे हुए कारीगर से जोड़ेंगे।</p><div class="v57-chips"><span class="o">काम बताना मुफ़्त</span><span class="">कारीगर की ID पहले जाँचें</span><span class="">Order ₹29 — सिर्फ़ नाम / Mobile देखने पर</span></div><a class="v57-go" href="#ldMount">👉 अपना काम मुफ़्त बताइए</a></div>
   <a href="#idcheck" style="display:block;margin:10px 0 14px;padding:12px 14px;border-radius:12px;background:#fffbea;border:2px solid #d9a400;color:#7a4b00;font-weight:800;text-decoration:none">🔍 कारीगर घर आए तो पहले उसकी ID जाँचें — बिना जाँच घर में न आने दें (यहाँ दबाएँ)</a>
 
   <div class="stat-row rent-stats" aria-label="Home Service की ginti">
@@ -136,6 +138,8 @@
       <a class="btn btn-primary" href="#customer">कारीगर खोजें</a>
     </div>
   </div>
+
+  <div id="ldMount" data-service="home"></div>
 
   <div class="myids" id="hsMyIds" data-myids="home" style="background:#E4F4EA;border:1.5px solid #8fd6a8;border-radius:14px;padding:20px 22px;margin:0 0 22px;">
     <h3 style="color:var(--navy);margin:0 0 6px;">अपनी ID यहीं तुरंत देखें</h3>
@@ -383,6 +387,8 @@
 <script src="owner-login.js"></script>
 <script src="thanks.js"></script>
 <script src="home-service.js"></script>
+<script src="leads.js"></script>
+<script src="provider-share.js"></script>
 <script src="receipt.js"></script>
 <script src="my-ids.js"></script>
 <script src="push.js"></script>

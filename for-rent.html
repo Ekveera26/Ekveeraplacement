@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="look-v57.css">
 <script src="theme.js"></script>
 <script src="test-mode.js"></script>
 <script src="i18n.js"></script>
@@ -115,6 +116,7 @@
 
 <main id="main" class="container rent-wrap">
 <h1 class="sr-only">EkVeera For Rent — सामान किराए पर दें या लें</h1>
+<div class="v57-banner"><h2>🏍️ किराए पर सामान — पास में</h2><p>टेंट, कुर्सी, साउंड, गाड़ी — अपने इलाक़े में देने वाले से मिलाते हैं। बताना मुफ़्त है।</p><div class="v57-chips"><span class="o">काम बताना मुफ़्त</span><span class="">इलाक़े के हिसाब से</span><span class="">सीधे देने वाले से बात</span></div><a class="v57-go" href="#ldMount">👉 क्या चाहिए, मुफ़्त बताइए</a></div>
 
   <div class="stat-row rent-stats" aria-label="For Rent की ginti">
     <div class="stat-card"><strong id="rsGivers">0</strong><span>📦 Giver (सामान देने वाले)</span></div>
@@ -140,6 +142,8 @@
       <a class="btn btn-primary" href="#taker">सामान खोजें</a>
     </div>
   </div>
+
+  <div id="ldMount" data-service="rent"></div>
 
   <div class="myids" id="myIds" data-myids="rent" style="background:#E4F4EA;border:1.5px solid #8fd6a8;border-radius:14px;padding:20px 22px;margin:0 0 22px;">
       <h3 style="color:var(--navy);margin:0 0 6px;">अपनी ID यहीं तुरंत देखें</h3>
@@ -335,6 +339,8 @@
 <script src="mp-loc.js"></script>
 <script src="thanks.js"></script>
 <script src="for-rent.js"></script>
+<script src="leads.js"></script>
+<script src="provider-share.js"></script>
 <script src="receipt.js"></script>
 <script src="my-ids.js"></script>
 <script src="push.js"></script>

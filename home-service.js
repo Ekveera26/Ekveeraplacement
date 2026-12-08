@@ -241,7 +241,8 @@
   $('sSv').innerHTML = catGroups('');
   $('sSv').value = 'इलेक्ट्रिशियन';
   const S = { sv: '', shown: 0, next: 0, busy: false };
-  const cardHtml = x => '<div class="rent-card"><b>' + esc(x.karigarId) + '</b><div class="loc">📍 ' + esc(x.location) + '</div><div class="loc" style="margin-top:-6px">🛠️ ' + esc(T(S.sv)) + '</div>' +
+  const proof = x => x.ratingCount >= 3 ? '<div class="loc hs-proof" style="margin-top:-6px;font-weight:700;color:#8a5a00">★ ' + esc(Number(x.rating).toFixed(1)) + ' <span style="font-weight:600;color:#556">(' + esc(x.ratingCount) + ' ' + esc(T('ग्राहकों की रेटिंग')) + ')</span></div>' : '<div class="loc hs-proof" style="margin-top:-6px;color:#556">🆕 ' + esc(T('नया कारीगर — अभी रेटिंग नहीं')) + '</div>';
+  const cardHtml = x => '<div class="rent-card"><b>' + esc(x.karigarId) + '</b><div class="loc">📍 ' + esc(x.location) + '</div><div class="loc" style="margin-top:-6px">🛠️ ' + esc(T(S.sv)) + '</div>' + proof(x) +
     (x.closed
       ? '<div style="margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#fdecea;color:#a12a1f;font-weight:700;font-size:13.5px">🔒 ' + esc(T('Close — अभी किसी के काम पर है')) + '</div><button type="button" class="btn" disabled style="opacity:.5;cursor:not-allowed">' + esc(T('अभी उपलब्ध नहीं')) + '</button></div>'
       : '<button type="button" class="btn btn-primary" data-pick="' + esc(x.karigarId) + '">' + esc(T('यह कारीगर चाहिए')) + '</button></div>');
