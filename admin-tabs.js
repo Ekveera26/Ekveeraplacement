@@ -56,7 +56,6 @@
       bar.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('button[data-t]'); if (b) select(b.getAttribute('data-t'), true); });
     }
     box.classList.add('adm-tabbed');
-    var ab = $('admBar'); if (ab && ab.offsetHeight) bar.style.top = ab.offsetHeight + 'px';
     if (sig !== labels) {
       labels = sig;
       bar.innerHTML = list.map(function (x, i) { return '<button type="button" role="tab" data-t="' + i + '">' + x.label.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</button>'; }).join('');
@@ -70,7 +69,10 @@
     styleEl.textContent = '#' + BOX + '.adm-tabbed [data-pane]:not([data-pane="' + cur + '"]){display:none!important}';
     var bar = $('admTabs'); if (!bar) return;
     Array.prototype.forEach.call(bar.children, function (b) { var on = b.getAttribute('data-t') === cur; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); if (on && scroll) try { b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {} });
-    if (scroll) { var p = $('adminPanelSection'); if (p) p.scrollTop = 0; try { window.scrollTo(0, 0); } catch (e) {} }
+    if (scroll) {
+      var p = $('adminPanelSection'); if (p) p.scrollTop = 0;
+      try { if (window.innerWidth < 760) { var pane = document.querySelector('#' + BOX + ' [data-pane="' + cur + '"]'); if (pane && pane.scrollIntoView) pane.scrollIntoView({ block: 'start' }); } else window.scrollTo(0, 0); } catch (e) {}
+    }
     try { var ev = document.createEvent('Event'); ev.initEvent('admtab', true, false); document.dispatchEvent(ev); } catch (e) {}
   }
   window.admSelectTab = select;
