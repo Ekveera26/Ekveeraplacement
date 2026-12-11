@@ -1,5 +1,5 @@
 {
-  "made": "2026-12-09T11:34:28.661139+00:00",
+  "made": "2026-12-10T13:53:48.403879+00:00",
   "files": {
     "address-admin.js": "4f4392d67e65398c0c6283220d4510ed7dee548f3567889fb5f092b94a757e33",
     "admin-extra.js": "dfbff43b0e7a8aed6b84c2e1f4d9dd491f9d6b5a040fa9a6d6c127d3c2f0f5ef",
@@ -33,7 +33,7 @@
     "i18n-gu.js": "10da32c634db3a11d3e93b5f5df901cea77b1ffeb00b9b6e38ce0ba19aeaa6c5",
     "i18n-mr.js": "4b2573177d8e7cff8c0de68f2c3368acc521d5ab7834308140ac62131ef12928",
     "i18n.js": "19ee3414bd9a92cbbd86ffc836e39e0044d2a25bb8d812038105193dbda4238a",
-    "index.html": "755c13877402209ae81675d7a1f518b1126f89493056a12e6a52beeda7631b98",
+    "index.html": "407b560e7d45d8b152fae872da98ab7f61d11ba1ab4577008e5219f1a74628c2",
     "leads-admin.js": "7c509fe8400c0f6b6919e736559d555927f675a10dbd220ad6868a96d385dc80",
     "leads.js": "4e171200c5ab8a7241f1fa774db7e5b5f9cd1022d52f55511522c8b3a6089535",
     "login-gate.js": "764a38cfe62afd627b3779006c3f4bf4f8c8df8923e3b0ca208c8e0dc3c20de8",
@@ -59,7 +59,7 @@
     "resume-builder.html": "43fd69b9759b5b473d19cae9b059346d191539532e8b870666fae454077b5493",
     "resume-builder.js": "bd1fa42751735ba365563c23e352f520efcec9ce15922db2309e6f5b4dc4b02b",
     "reviews.js": "b502dbe47aed8133d842ec2d2c551573a75554b78810bd4279e657d6d39ba54b",
-    "service-worker.js": "faf925a21334bf47ea48794df134b6fb190bb3d8fc378d229dfd2f91c192ab5e",
+    "service-worker.js": "fd4a4c62e183e5c544bd72e80a38b12ad583ff75f90d691bbe6ce55de26fa914",
     "site-controls.js": "80b52203bea5b6fdddde8d65a399570da65005e68906d385a892edf1ce737fde",
     "staff-link-admin.js": "5b837d3b083a5cf558c40791005a670ed9dbab3b91b7830f93b198367853c93a",
     "staff-outreach.js": "3a5e31ee5fa19ba64e81656a6b56e540ed1369a233766536ad02a44f040e8d5e",

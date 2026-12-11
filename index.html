@@ -127,6 +127,7 @@
     <div class="hero-cta" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
       <a class="btn btn-primary" href="register.html" style="justify-content:center;font-size:17px;padding:14px 26px;">📝 अभी Free Register करें</a>
       <a class="btn" href="https://wa.me/919766284669?text=Hi" target="_blank" rel="noopener" style="justify-content:center;font-size:17px;padding:14px 26px;background:#1FA85A;color:#fff;border:0;">💬 WhatsApp पर Hi भेजें</a>
+          <a class="btn" href="#enquiry" style="justify-content:center;font-size:17px;padding:14px 26px;background:#fff;color:#0B2447;border:2px solid var(--amber);">💬 सवाल / Enquiry भेजें</a>
     </div>
     <div class="v57-tiles" aria-label="Services">
       <a class="v57-tile hot" href="home-service.html#ldMount"><span class="i">🏠</span><b>Home Service</b><small>AC, नल, बिजली — भरोसेमंद कारीगर</small></a>
@@ -137,6 +138,20 @@
     </div>
     <div class="v57-trust"><span>काम बताना मुफ़्त</span><span>जाँचे हुए कारीगर / Teacher</span><span>पहले ID जाँचिए, फिर घर बुलाइए</span><span>Hindi · English · ગુજરાતી · मराठी</span></div>
 
+  </div>
+</section>
+<section id="enquiry" class="ekv-inq" aria-label="Enquiry">
+  <div class="container">
+    <div class="ekv-inq-box">
+      <div class="ekv-inq-head"><span class="ekv-inq-ic">💬</span><div><h2>अपनी बात सीधे हमें बताइए</h2><p>कोई सवाल या समस्या? यहीं लिखिए — हमारी Team आपसे संपर्क करेगी।</p></div></div>
+      <div class="enquiry-grid">
+        <input id="enqName" type="text" placeholder="आपका नाम" autocomplete="name">
+        <input id="enqContact" type="text" placeholder="मोबाइल नंबर या ईमेल" autocomplete="tel">
+      </div>
+      <textarea id="enqMessage" rows="3" placeholder="आपका सवाल/समस्या यहां लिखें..."></textarea>
+      <button class="btn btn-primary ekv-inq-btn" onclick="sendEnquiry()">Enquiry भेजें</button>
+      <p id="enqMsg" class="detail-msg" style="color:#1F9D95;"></p>
+    </div>
   </div>
 </section>
 <div class="stats-wrap">
