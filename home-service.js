@@ -1,6 +1,6 @@
 /* EkVeera Home Service — कारीगर रजिस्ट्रेशन + ग्राहक (Customer) खोज, Order, रेटिंग — सब इसी एक फ़ाइल में।
  * For Rent जैसा ही सिस्टम: सारा हिसाब EkVeera के मुख्य Apps Script (EkVeera_HomeService.gs) में है — अलग Apps Script / अलग Sheet / अलग URL की ज़रूरत नहीं।
- *   कारीगर : रजिस्ट्रेशन + दस्तावेज़ → ₹49 (1 साल) → Payment के बाद Admin की मंज़ूरी → खोज में दिखता है
+ *   कारीगर : FREE रजिस्ट्रेशन + दस्तावेज़ → Admin की मंज़ूरी → खोज में दिखता है → पहला Order आने पर Close → ₹49 (1 साल) देकर Open (v63)
  *   ग्राहक  : खोज में सिर्फ़ कारीगर की ID + Location → ₹29 का Order → Payment के बाद ही नाम, Mobile, Location */
 (function () {
   'use strict';
@@ -120,8 +120,9 @@
   }
   function doneBox(r, mob) {
     $('kDoneId').textContent = r.karigarId; $('kDone').style.display = 'block'; $('kForm').style.display = 'none'; if (window.ekvThanks) ekvThanks($('kDone'), { name: ($('kNaam') || {}).value || '', kind: 'home' });
-    $('kDonePay').innerHTML = payBtn(r.payLink, r.amount);
-    $('kDoneTxt').textContent = T('⏰ आप 1 घंटे में Payment नहीं करते हैं तो आपकी Entry छुपा (Hide) दी जाएगी। Payment के बाद हमारी टीम आपके दस्तावेज़ जाँचेगी और फिर आपकी प्रोफ़ाइल खोज में दिखने लगेगी।');
+    $('kDonePay').innerHTML = r.free ? '<div style="font-weight:800;color:#11766F;font-size:17px">✅ ' + esc(T('रजिस्ट्रेशन FREE हो गया!')) + '</div>' : payBtn(r.payLink, r.amount);
+    $('kDoneTxt').textContent = r.free ? T('हमारी टीम आपके दस्तावेज़ जाँचेगी, उसके बाद आपकी प्रोफ़ाइल खोज में दिखेगी। पहला ग्राहक मिलते ही आपकी Entry Close हो जाएगी; दोबारा Open करने के लिए तब ₹49 (पूरे 1 साल के लिए) देने होंगे। अपनी Karigar ID संभालकर रखें।') : T('⏰ आप 1 घंटे में Payment नहीं करते हैं तो आपकी Entry छुपा (Hide) दी जाएगी। Payment के बाद हमारी टीम आपके दस्तावेज़ जाँचेगी और फिर आपकी प्रोफ़ाइल खोज में दिखने लगेगी।');
+    if (r.free) { $('kDone').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     poll('karigar', () => api({ action: 'hsmylisting', karigarId: r.karigarId, mobile: mob }), function (s) {
       if (s.status === 'ok' && s.paid && s.active) {
         $('kDonePay').innerHTML = '<div style="font-weight:800;color:#11766F;font-size:17px">✅ ' + esc(T('Payment मिल गई!')) + '</div>';
@@ -140,7 +141,7 @@
     if (age < 18) { er.textContent = T('रजिस्ट्रेशन के लिए उम्र कम से कम 18 साल होनी चाहिए।'); return; }
     if (f.mobile.value === f.r1m.value || f.mobile.value === f.r2m.value || f.r1m.value === f.r2m.value) { er.textContent = T('मोबाइल और दोनों रेफरेंस के नंबर अलग-अलग होने चाहिए।'); return; }
     const btn = $('kBtn'); btn.disabled = true; btn.textContent = T('भेज रहे हैं…');
-    const reset = () => { btn.disabled = false; btn.textContent = T('💳 रजिस्ट्रेशन भेजें और ₹49 Pay करें'); };
+    const reset = () => { btn.disabled = false; btn.textContent = T('✅ FREE रजिस्ट्रेशन भेजें'); };
     const obj = {};
     for (const [k, v] of new FormData(f).entries()) { if (!(v instanceof File)) obj[k] = v; }
     obj.rajya = stateName($('kSt').value); obj.terms = '1'; delete obj.rajya_code;
@@ -187,11 +188,11 @@
     const r = await api({ action: 'hsmylisting', karigarId: kid, mobile: mob });
     if (!r || r.status !== 'ok') { $('mOut').innerHTML = ''; return say('mMsg', (r && r.message) || T('कुछ गड़बड़ हो गई।'), 'err'); }
     say('mMsg', '', '');
-    const pay = r.paid ? (r.active ? '✅ ' + esc(T('Payment हो चुकी — इस तारीख़ तक: ')) + esc(r.validTill) : '⌛ ' + esc(T('1 साल पूरा हो चुका — नीचे Renew करें (वही ID)'))) : '⏳ ' + esc(T('Payment बाकी — प्रोफ़ाइल अभी छुपी है'));
+    const pay = r.freeUsed ? '🎉 ' + esc(T('पहला काम मिल गया — दोबारा Open करने के लिए ₹49 दें')) : (r.free ? '🆓 ' + esc(T('FREE — पहला Order आने तक')) : r.paid ? (r.active ? '✅ ' + esc(T('Payment हो चुकी — इस तारीख़ तक: ')) + esc(r.validTill) : '⌛ ' + esc(T('1 साल पूरा हो चुका — नीचे Renew करें (वही ID)'))) : '⏳ ' + esc(T('Payment बाकी — प्रोफ़ाइल अभी छुपी है')));
     const ap = r.rejected ? '❌ ' + esc(T('मंज़ूर नहीं हुई — हमारी टीम से WhatsApp पर संपर्क करें')) : (r.approved ? '✅ ' + esc(T('दस्तावेज़ मंज़ूर')) : '🔎 ' + esc(T('दस्तावेज़ों की जाँच जारी है')));
     $('mOut').innerHTML = '<div class="rent-detail"><h3>' + esc(r.karigarId) + ' — ' + esc(r.name) + '</h3><table><tr><td>' + esc(T('Payment')) + '</td><td>' + pay + '</td></tr><tr><td>' + esc(T('जाँच')) + '</td><td>' + ap + '</td></tr><tr><td>' + esc(T('खोज में'))
-      + '</td><td>' + (r.live ? '🟢 ' + esc(T('दिख रही है')) : '⚪ ' + esc(T('अभी नहीं दिख रही'))) + '</td></tr></table>' + (!r.paid ? payBtn(r.payLink, r.amount) : '') +
-      (r.live || (r.active && r.approved) ? '<div style="margin-top:12px;padding:10px;border-radius:10px;background:' + (r.availability === 'Closed' ? '#fdecea' : '#e8f6ec') + '"><b>' + (r.availability === 'Closed' ? '🔒 ' + esc(T(/^auto/i.test(r.closedBy || '') ? 'Close — ग्राहक का Order पक्का होने पर आप अपने-आप Close हो गए हैं। काम से फ़्री होते ही नीचे Open दबाएँ, वरना नया Order नहीं आएगा।' : 'Close — आप अभी किसी के काम पर हैं, खोज में चुने नहीं जा सकते')) : '🟢 ' + esc(T('Open — ग्राहक आपको चुन सकते हैं'))) + '</b><br>' +
+      + '</td><td>' + (r.live ? '🟢 ' + esc(T('दिख रही है')) : '⚪ ' + esc(T('अभी नहीं दिख रही'))) + '</td></tr></table>' + ((!r.paid || r.freeUsed) && !r.free ? payBtn(r.payLink, r.amount) : '') +
+      (r.live || (r.active && r.approved) || r.freeUsed ? '<div style="margin-top:12px;padding:10px;border-radius:10px;background:' + (r.availability === 'Closed' ? '#fdecea' : '#e8f6ec') + '"><b>' + (r.availability === 'Closed' ? '🔒 ' + esc(T(/^auto/i.test(r.closedBy || '') ? 'Close — ग्राहक का Order पक्का होने पर आप अपने-आप Close हो गए हैं। काम से फ़्री होते ही नीचे Open दबाएँ, वरना नया Order नहीं आएगा।' : 'Close — आप अभी किसी के काम पर हैं, खोज में चुने नहीं जा सकते')) : '🟢 ' + esc(T('Open — ग्राहक आपको चुन सकते हैं'))) + '</b><br>' +
         '<button type="button" class="btn ' + (r.availability === 'Closed' ? 'btn-primary' : '') + '" style="margin-top:8px" data-kst="' + (r.availability === 'Closed' ? 'open' : 'close') + '">' + esc(T(r.availability === 'Closed' ? 'Open करें (मैं फ्री हूँ)' : 'Close करें (काम पर हूँ)')) + '</button></div>' : '') + '</div>';
     if (r.paid && r.renewable) {
       const rd = $('mOut').querySelector('.rent-detail');
@@ -232,7 +233,7 @@
     if (!confirm(T(to === 'open' ? 'काम पूरा हो गया? Open करने पर आप फिर से खोज में चुने जा सकेंगे।' : 'Close करने पर ग्राहक आपको चुन नहीं पाएँगे। ठीक है?'))) return;
     b.disabled = true;
     const r = await api({ action: 'hssetstatus', karigarId: myK.kid, mobile: myK.mob, status: to });
-    if (!r || r.status !== 'ok') { b.disabled = false; return say('mMsg', (r && r.message) || T('कुछ गड़बड़ हो गई।'), 'err'); }
+    if (!r || r.status !== 'ok') { b.disabled = false; if (r && r.needPay && r.payLink) { say('mMsg', r.message, 'err'); $('mOut').insertAdjacentHTML('beforeend', '<div style="margin-top:10px">' + payBtn(r.payLink, r.amount) + '</div>'); return; } return say('mMsg', (r && r.message) || T('कुछ गड़बड़ हो गई।'), 'err'); }
     window.hsMyListing();
   });
 

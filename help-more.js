@@ -34,7 +34,7 @@
         B('**For Rent** पेज खोलें → "📦 सामान किराए पर देना है? (Giver)" में **सामान दर्ज करें** दबाएँ।', 'Open the **For Rent** page → in "📦 Want to give items on rent? (Giver)" tap **Add your items**.'),
         B('अपना **पूरा नाम, Mobile, Email, पूरा पता** और **ज़िला / तहसील / गाँव** चुनकर भरें।', 'Fill your **full name, Mobile, Email, full address** and choose **District / Tehsil / Village**.'),
         B('"📦 आपका सामान" में सामान का प्रकार, नाम, किराया और हालत भरें। और सामान हो तो **➕ और सामान जोड़ें** दबाएँ।', 'Under "📦 Your items" fill the type, name, rent and condition. For more items tap **➕ Add more items**.'),
-        B('शर्तों पर ✔ लगाएँ और **💳 सामान दर्ज करें और Pay करें** दबाएँ। Plan: 1 सामान ₹49, 2 सामान ₹89, 2 से ज़्यादा ₹299 — पूरे 1 साल के लिए।', 'Tick the terms and tap **💳 Add items and Pay**. Plan: 1 item ₹49, 2 items ₹89, more than 2 ₹299 — for a full year.'),
+        B('शर्तों पर ✔ लगाएँ और **✅ सामान दर्ज करें (FREE)** दबाएँ — रजिस्ट्रेशन मुफ़्त है। पहला Taker मिलने पर सामान Close हो जाता है; दोबारा Open के लिए Plan फ़ीस: 1 सामान ₹49, 2 सामान ₹89, 2 से ज़्यादा ₹299 — पूरे 1 साल के लिए।', 'Tick the terms and tap **✅ Add items (FREE)** — registration is free. After your first taker your items close; to reopen, pay the plan fee: 1 item ₹49, 2 items ₹89, more than 2 ₹299 — for a full year.'),
         B('खुले Payment पेज पर Pay करें। Payment होते ही आपकी **Giver ID और Item ID** स्क्रीन पर आ जाती हैं — Screenshot ले लें।', 'Pay on the payment page that opens. As soon as the payment is done your **Giver ID and Item ID** appear on screen — take a screenshot.')
       ],
       tips: [B('1 घंटे में Payment न करने पर आपकी Entry छुपा दी जाती है; बाद में Payment करते ही फिर दिखने लगती है।', 'If you do not pay within 1 hour your entry is hidden; it shows again as soon as you pay.'),
@@ -81,7 +81,7 @@
         B('**3. काम:** मुख्य काम, अनुभव (साल), अंदाज़न मेहनताना।', '**3. Work:** main work, experience (years), approximate rate.'),
         B('**4. दस्तावेज़:** अपनी साफ़ फोटो और पहचान पत्र (आधार/वोटर ID/DL) ज़रूरी हैं। पुलिस क्लीयरेंस (PCC) हो तो Level ऊँचा मिलता है।', '**4. Documents:** a clear photo and an ID (Aadhaar/Voter ID/DL) are required. A police clearance (PCC) gives a higher level.'),
         B('**5. रेफरेंस:** 2 ऐसे लोग जो आपको और आपके काम को जानते हों (रिश्तेदार नहीं), उनके अलग-अलग Mobile।', '**5. References:** 2 people who know you and your work (not relatives), with different Mobile numbers.'),
-        B('सहमति पर ✔ लगाकर **💳 रजिस्ट्रेशन भेजें और ₹49 Pay करें**। Payment के बाद टीम दस्तावेज़ जाँचकर प्रोफ़ाइल लाइव करती है।', 'Tick the consent and tap **💳 Submit and Pay ₹49**. After payment our team checks the documents and makes your profile live.')
+        B('सहमति पर ✔ लगाकर **✅ FREE रजिस्ट्रेशन भेजें**। टीम दस्तावेज़ जाँचकर प्रोफ़ाइल लाइव करती है। पहला ग्राहक मिलने पर Entry Close हो जाती है; दोबारा Open के लिए ₹49 (1 साल) दें।', 'Tick the consent and tap **✅ Submit FREE registration**. Our team checks the documents and makes your profile live.')
       ],
       tips: [B('फ़ाइल / फोटो बड़ी हो तो छोटी करके डालें। गलत या नकली जानकारी पर प्रोफ़ाइल हटाई जा सकती है।', 'If a file/photo is large, reduce it first. Wrong or fake information can lead to removal of your profile.'),
              B('1 घंटे में Payment न करने पर Entry छुपा दी जाती है।', 'If you do not pay within 1 hour your entry is hidden.')],
@@ -136,7 +136,7 @@
         B('**Ekveera Tution** पेज → "🎓 कुछ सिखाना है? (Teacher)" → **Teacher बनें**।', 'On the **Ekveera Tution** page → "🎓 Want to teach? (Teacher)" → **Become a Teacher**.'),
         B('नाम, Mobile, Email, पता, **पढ़ाई/अनुभव का प्रमाण** और अनुभव (साल) भरें; **ज़िला / तहसील / गाँव** चुनें।', 'Fill name, Mobile, Email, address, **qualification/experience proof** and years of experience; choose **District / Tehsil / Village**.'),
         B('"🎯 आप क्या सिखाएँगे" में Skill चुनें, अपनी फ़ीस लिखें; और Skill हों तो **➕ और Skill जोड़ें**।', 'Under "🎯 What will you teach" choose a skill and write your fee; tap **➕ Add more skills** for more.'),
-        B('शर्त पर ✔ लगाकर **Skill दर्ज करें और Pay करें**। Plan: 1 Skill ₹49, 2 Skill ₹89, 2 से ज़्यादा ₹299 (1 साल)।', 'Tick the terms and tap **Add skill and Pay**. Plan: 1 skill ₹49, 2 skills ₹89, more than 2 ₹299 (1 year).'),
+        B('शर्त पर ✔ लगाकर **✅ Skill दर्ज करें (FREE)** दबाएँ — रजिस्ट्रेशन मुफ़्त। पहला Student मिलने पर Skill Close हो जाती हैं; दोबारा Open के लिए Plan फ़ीस: 1 Skill ₹49, 2 Skill ₹89, 2 से ज़्यादा ₹299 (1 साल)।', 'Tick the terms and tap **✅ Add skill (FREE)** — registration is free. After your first student your skills close; to reopen, pay the plan fee: 1 skill ₹49, 2 skills ₹89, more than 2 ₹299 (1 year).'),
         B('Payment के बाद **Teacher ID और Skill ID** आती है — Screenshot ले लें। नए Student न लेने हों तो "मेरी Listing" से Skill **Close** कर दें।', 'After payment you get your **Teacher ID and Skill ID** — take a screenshot. If you do not want new students, **Close** the skill from "My listing".')
       ],
       go: [{ label: '🎓 Tution', href: 'tution.html' }]

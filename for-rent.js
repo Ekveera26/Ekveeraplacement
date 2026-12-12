@@ -74,13 +74,13 @@
 
   /* ---------------- Giver ---------------- */
   function billText(n, base) {          // base = अभी की Plan {plan, count} (Paid Giver के लिए)
-    if (!base) { const pl = planFor(n); return '🧾 ' + n + ' ' + T('सामान') + ' → ' + (pl === 'U' ? T('Unlimited Plan') : T('Plan')) + ' ₹' + FEE[pl] + ' ' + T('(पूरे 1 साल के लिए)'); }
+    if (!base) { const pl = planFor(n); return '🆓 ' + T('रजिस्ट्रेशन FREE है।') + ' ' + n + ' ' + T('सामान') + ' — ' + T('पहला Taker मिलने पर सामान Close होगा; दोबारा Open करने के लिए') + ' ' + (pl === 'U' ? T('Unlimited Plan') : T('Plan')) + ' ₹' + FEE[pl] + ' ' + T('(पूरे 1 साल के लिए)') + ' ' + T('देना होगा।'); }
     const total = base.count + n, cap = base.plan === 'U' ? 1e9 : (base.plan === '2' ? 2 : 1);
     if (total <= cap) return '🧾 ' + T('आपके Plan में जगह है — कोई नई Payment नहीं लगेगी।');
     const np = planFor(total), diff = FEE[np] - FEE[base.plan];
     return '🧾 ' + T('कुल') + ' ' + total + ' ' + T('सामान') + ' → ' + (np === 'U' ? T('Unlimited Plan') : T('Plan')) + ' ₹' + FEE[np] + ' — ' + T('आप पहले ₹') + FEE[base.plan] + ' ' + T('दे चुके हैं, इसलिए सिर्फ़ फ़र्क़ ₹') + diff + ' ' + T('देना होगा।');
   }
-  const gBox = $('gItems'), gM = mountItems(gBox, $('gAddItem'), function () { $('gBill').textContent = billText(gBox.children.length); $('gBtn').textContent = '💳 ' + T('सामान दर्ज करें और ₹') + FEE[planFor(gBox.children.length)] + T(' Pay करें'); });
+  const gBox = $('gItems'), gM = mountItems(gBox, $('gAddItem'), function () { $('gBill').textContent = billText(gBox.children.length); $('gBtn').textContent = '✅ ' + T('सामान दर्ज करें (FREE)'); });
   gM.add();
 
   function showItemIds(r) { return (r.itemIds && r.itemIds.length > 1) ? r.itemIds.join(' , ') : r.itemId; }
@@ -102,7 +102,10 @@
     say('gMsg', '', '');
     $('gDoneGid').textContent = r.giverId; $('gDoneIid').textContent = showItemIds(r);
     $('gDone').style.display = 'block'; if (window.ekvThanks) ekvThanks($('gDone'), { name: v('gName'), kind: 'rent' });
-    if (r.alreadyPaid || !r.amount) {
+    if (r.free) {
+      $('gDonePay').innerHTML = '<div style="font-weight:800;color:#11766F;font-size:17px">✅ ' + esc(T('रजिस्ट्रेशन FREE हो गया — आपका सामान अब खोज में दिखेगा!')) + '</div>';
+      $('gDoneTxt').textContent = T('पहला Taker (Order) मिलते ही आपका सामान अपने-आप Close हो जाएगा; दोबारा Open करने के लिए तब Plan की फ़ीस (पूरे 1 साल के लिए) देनी होगी। अपनी Giver ID संभालकर रखें।');
+    } else if (r.alreadyPaid || !r.amount) {
       $('gDonePay').innerHTML = '<div style="font-weight:800;color:#11766F;font-size:16px">✅ ' + esc(T('आपकी Registration पहले से Active है — यह सामान तुरंत दिखने लगा, कोई नई Payment नहीं।')) + '</div>';
       $('gDoneTxt').textContent = r.validTill ? T('आपकी Registration इस तारीख़ तक चलेगी: ') + r.validTill : '';
     } else {
@@ -133,15 +136,15 @@
     say('mMsg', '', '');
     const planName = r.plan === 'U' ? T('Unlimited (₹299)') : (r.plan === '2' ? T('2 सामान (₹89)') : T('1 सामान (₹49)'));
     let h = '<div class="rent-detail"><h3>' + esc(r.giverId) + ' — ' + esc(r.name) + '</h3><table>';
-    h += '<tr><td>' + esc(T('Registration')) + '</td><td>' + (r.active ? '✅ ' + esc(T('Active — इस तारीख़ तक: ')) + esc(r.validTill)
+    h += '<tr><td>' + esc(T('Registration')) + '</td><td>' + (r.free ? '🆓 ' + esc(T('FREE — पहला Order आने तक चालू')) : r.freeUsed ? '🎉 ' + esc(T('पहला Taker मिल गया — Open करने के लिए फ़ीस दें')) : r.active ? '✅ ' + esc(T('Active — इस तारीख़ तक: ')) + esc(r.validTill)
       : (r.paid ? '⌛ ' + esc(T('1 साल पूरा हो चुका — नीचे Renew करें (वही ID, सारा सामान वैसा ही)')) : '⏳ ' + esc(T('Payment बाकी — सामान अभी छुपा है')))) + '</td></tr>';
     h += '<tr><td>Plan</td><td>' + esc(planName) + ' · ' + esc(r.itemCount) + ' ' + esc(T('सामान')) + '</td></tr>';
     (r.items || []).forEach(function (it) { h += '<tr><td>' + esc(it.itemId) + '</td><td>' + esc(it.name) + ' — ₹' + esc(it.rent) + ' ' + esc(T(PER[it.per] || it.per)) + (/^pending/i.test(it.visible) ? ' <b style="color:#8a5a00">⏳ ' + esc(T('Plan बढ़ाने की Payment बाकी')) + '</b>' : '') +
-      (r.active && !/^pending/i.test(it.visible) ? '<br>' + (it.itemStatus === 'Closed'
+      ((r.active || r.freeUsed) && !/^pending/i.test(it.visible) ? '<br>' + (it.itemStatus === 'Closed'
         ? '<b style="color:#a12a1f">🔒 ' + esc(T('Close')) + '</b> <button type="button" class="btn btn-primary" style="padding:5px 12px;font-size:13px" data-ist="open" data-iid="' + esc(it.itemId) + '">' + esc(T('Open करें (सामान वापस आ गया)')) + '</button>'
         : '<b style="color:#1b7f3b">🟢 ' + esc(T('Open')) + '</b> <button type="button" class="btn" style="padding:5px 12px;font-size:13px" data-ist="close" data-iid="' + esc(it.itemId) + '">' + esc(T('Close करें')) + '</button>') : '') + '</td></tr>'; });
     h += '</table>';
-    if (!r.paid) h += payBtn(r.payLink, r.amount);
+    if (!r.paid && !r.free) h += payBtn(r.payLink, r.amount);
     if (r.active && r.upgradeAmount) h += '<p style="margin:12px 0 0;font-size:14px">' + esc(T('Plan बढ़ाने की बाक़ी Payment (सिर्फ़ फ़र्क़):')) + '</p>' + payBtn(r.upgradeLink, r.upgradeAmount);
     if (r.paid && r.renewable) h += '<div style="margin-top:12px;padding:12px;border-radius:10px;background:#FFF8E5;border:1px solid #f0d58a"><b>🔁 ' + esc(T('Registration Renew करें')) + '</b><p style="margin:6px 0 8px;font-size:14px">' +
       esc(T('एक साल की फ़ीस आपकी ID की होती है, हर सामान की अलग नहीं। आज की सामान-संख्या के हिसाब से Renew फ़ीस: ₹')) + esc(r.renewAmount) + '</p><button type="button" class="btn btn-primary" id="rentRenewBtn">' + esc(T('Renew का Payment Link बनाएँ')) + '</button><div id="rentRenewOut"></div></div>';
@@ -170,7 +173,7 @@
     if (!confirm(T(to === 'open' ? 'सामान वापस आ गया है? Open करने पर यह फिर से Taker को दिखेगा।' : 'Close करने पर यह सामान किसी को चुनने के लिए नहीं दिखेगा। ठीक है?'))) return;
     b.disabled = true;
     const r = await api({ action: 'rentsetstatus', giverId: myCred.gid, mobile: myCred.mob, itemId: b.getAttribute('data-iid'), status: to });
-    if (!r || r.status !== 'ok') { b.disabled = false; return say('mMsg', (r && r.message) || T('कुछ गड़बड़ हो गई।'), 'err'); }
+    if (!r || r.status !== 'ok') { b.disabled = false; if (r && r.needPay && r.payLink) { say('mMsg', r.message, 'err'); $('mOut').insertAdjacentHTML('beforeend', '<div style="margin-top:10px">' + payBtn(r.payLink, r.amount) + '</div>'); return; } return say('mMsg', (r && r.message) || T('कुछ गड़बड़ हो गई।'), 'err'); }
     window.rentMyListing();
   });
   window.rentAddMore = async function () {
