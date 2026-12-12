@@ -7,7 +7,7 @@
   const digits10 = s => String(s || '').replace(/\D/g, '').slice(-10);
   const FEE = { '1': 49, '2': 89, 'U': 299 };
   const planFor = n => n <= 1 ? '1' : (n === 2 ? '2' : 'U');
-  const billText = n => '🧾 ' + T('Teacher Registration') + ' — ' + (n <= 1 ? T('1 Skill') : n === 2 ? T('2 Skill') : n + ' ' + T('Skill (Unlimited Plan)')) + ' = ₹' + FEE[planFor(n)] + ' (' + T('पूरे 1 साल के लिए') + ')';
+  const billText = n => '🆓 ' + T('रजिस्ट्रेशन FREE है।') + ' ' + T('पहला Student मिलने पर Skill Close होंगी; दोबारा Open करने के लिए') + ' ' + (n <= 1 ? T('1 Skill') : n === 2 ? T('2 Skill') : n + ' ' + T('Skill (Unlimited Plan)')) + ' = ₹' + FEE[planFor(n)] + ' (' + T('पूरे 1 साल के लिए') + ') ' + T('देना होगा।');
   const PER = { Class: 'प्रति Class', Month: 'प्रति महीना', Course: 'पूरे Course की' };
   const MODE = { Online: 'Online', Home: 'घर पर आकर', Center: 'मेरे Center पर', Any: 'कहीं भी (Online / घर / Center)' };
 
@@ -107,7 +107,7 @@
   }
 
   /* ---------------- Teacher ---------------- */
-  const gBox = $('gItems'), gM = mountSkills(gBox, $('gAddItem'), function () { $('gBill').textContent = billText(gBox.children.length); $('gBtn').textContent = '💳 ' + T('Skill दर्ज करें और ₹') + FEE[planFor(gBox.children.length)] + T(' Pay करें'); }); gM.add();
+  const gBox = $('gItems'), gM = mountSkills(gBox, $('gAddItem'), function () { $('gBill').textContent = billText(gBox.children.length); $('gBtn').textContent = '✅ ' + T('Skill दर्ज करें (FREE)'); }); gM.add();
   window.tutRegister = async function () {
     const btn = $('gBtn'), v = id => ($(id) ? $(id).value.trim() : '');
     if (v('gName').length < 2) return say('gMsg', T('अपना पूरा नाम लिखें।'), 'err');
@@ -125,7 +125,10 @@
     say('gMsg', '', '');
     $('gDoneGid').textContent = r.teacherId; $('gDoneIid').textContent = (r.skillIds || [r.skillId]).join(' , ');
     $('gDone').style.display = 'block'; if (window.ekvThanks) ekvThanks($('gDone'), { name: v('gName'), kind: 'tution' });
-    if (r.alreadyPaid || !r.amount) {
+    if (r.free) {
+      $('gDonePay').innerHTML = '<div style="font-weight:800;color:#11766F;font-size:17px">✅ ' + esc(T('रजिस्ट्रेशन FREE हो गया — आपकी Skill अब खोज में दिखेगी!')) + '</div>';
+      $('gDoneTxt').textContent = T('पहला Student (Order) मिलते ही आपकी Skill अपने-आप Close हो जाएँगी; दोबारा Open करने के लिए तब Plan की फ़ीस (पूरे 1 साल के लिए) देनी होगी। अपनी Teacher ID संभालकर रखें।');
+    } else if (r.alreadyPaid || !r.amount) {
       $('gDonePay').innerHTML = '<div style="font-weight:800;color:#11766F;font-size:16px">✅ ' + esc(T('आपकी Registration पहले से Active है — यह Skill तुरंत दिखने लगी, कोई नई Payment नहीं।')) + '</div>';
       $('gDoneTxt').textContent = r.validTill ? T('आपकी Registration इस तारीख़ तक चलेगी: ') + r.validTill : '';
     } else {
@@ -148,16 +151,16 @@
     if (!r || r.status !== 'ok') { $('mOut').innerHTML = ''; $('aBox').style.display = 'none'; return say('mMsg', (r && r.message) || T('कुछ गड़बड़ हो गई।'), 'err'); }
     say('mMsg', '', '');
     let h = '<div class="rent-detail"><h3>' + esc(r.teacherId) + ' — ' + esc(r.name) + '</h3><table>';
-    h += '<tr><td>' + esc(T('Registration')) + '</td><td>' + (r.active ? '✅ ' + esc(T('Active — इस तारीख़ तक: ')) + esc(r.validTill) : (r.paid ? '⌛ ' + esc(T('1 साल पूरा हो चुका — दोबारा Register करें')) : '⏳ ' + esc(T('Payment बाकी — Skill अभी छुपी है')))) + '</td></tr>';
+    h += '<tr><td>' + esc(T('Registration')) + '</td><td>' + (r.free ? '🆓 ' + esc(T('FREE — पहला Student आने तक चालू')) : r.freeUsed ? '🎉 ' + esc(T('पहला Student मिल गया — Open करने के लिए फ़ीस दें')) : r.active ? '✅ ' + esc(T('Active — इस तारीख़ तक: ')) + esc(r.validTill) : (r.paid ? '⌛ ' + esc(T('1 साल पूरा हो चुका — दोबारा Register करें')) : '⏳ ' + esc(T('Payment बाकी — Skill अभी छुपी है')))) + '</td></tr>';
     h += '<tr><td>Plan</td><td>' + esc(r.plan === 'U' ? T('Unlimited (₹299)') : (r.plan === '2' ? T('2 Skill (₹89)') : T('1 Skill (₹49)'))) + ' · ' + esc(r.skillCount) + ' ' + esc(T('Skill')) + '</td></tr>';
     (r.skills || []).forEach(function (it) {
       h += '<tr><td>' + esc(it.skillId) + '</td><td>' + esc(it.skill) + ' — ₹' + esc(it.fee) + ' ' + esc(T(PER[it.per] || it.per)) + ' · ' + esc(T(MODE[it.mode] || it.mode)) + (/^pending/i.test(it.visible) ? ' <b style="color:#8a5a00">⏳ ' + esc(T('Plan बढ़ाने की Payment बाकी')) + '</b>' : '');
-      if (r.active && !/^pending/i.test(it.visible)) h += '<br>' + (it.skillStatus === 'Closed'
+      if ((r.active || r.freeUsed) && !/^pending/i.test(it.visible)) h += '<br>' + (it.skillStatus === 'Closed'
         ? '<b style="color:#a12a1f">🔒 ' + esc(T('Close')) + '</b> <button type="button" class="btn btn-primary" style="padding:5px 12px;font-size:13px" data-sst="open" data-sid="' + esc(it.skillId) + '">' + esc(T('Open करें')) + '</button>'
         : '<b style="color:#1b7f3b">🟢 ' + esc(T('Open (Live)')) + '</b> <button type="button" class="btn" style="padding:5px 12px;font-size:13px" data-sst="close" data-sid="' + esc(it.skillId) + '">' + esc(T('Close करें')) + '</button>');
       h += '</td></tr>';
     });
-    h += '</table>' + (!r.paid ? payBtn(r.payLink, r.amount) : '');
+    h += '</table>' + ((!r.paid && !r.free) ? payBtn(r.payLink, r.amount) : '');
     if (r.active && r.upgradeAmount) h += '<p style="margin:12px 0 0;font-size:14px">' + esc(T('Plan बढ़ाने की बाक़ी Payment (सिर्फ़ फ़र्क़):')) + '</p>' + payBtn(r.upgradeLink, r.upgradeAmount);
     if (r.paid && r.renewable) h += '<div style="margin-top:12px;padding:12px;border-radius:10px;background:#FFF8E5;border:1px solid #f0d58a"><b>🔁 ' + esc(T('Registration Renew करें')) + '</b><p style="margin:6px 0 8px;font-size:14px">' +
       esc(T('एक साल की फ़ीस आपकी ID की होती है, हर Skill की अलग नहीं। आज की Skill-संख्या के हिसाब से Renew फ़ीस: ₹')) + esc(r.renewAmount) + '</p><button type="button" class="btn btn-primary" id="tutRenewBtn">' + esc(T('Renew का Payment Link बनाएँ')) + '</button><div id="tutRenewOut"></div></div>';
@@ -184,7 +187,7 @@
     if (!confirm(T(to === 'open' ? 'यह Skill फिर से Student को दिखेगी। ठीक है?' : 'Close करने पर यह Skill Student को "Close" दिखेगी और चुनी नहीं जा सकेगी। ठीक है?'))) return;
     b.disabled = true;
     const r = await api({ action: 'tutsetstatus', teacherId: myCred.tid, mobile: myCred.mob, skillId: b.getAttribute('data-sid'), status: to });
-    if (!r || r.status !== 'ok') { b.disabled = false; return say('mMsg', (r && r.message) || T('कुछ गड़बड़ हो गई।'), 'err'); }
+    if (!r || r.status !== 'ok') { b.disabled = false; if (r && r.needPay && r.payLink) { say('mMsg', r.message, 'err'); $('mOut').insertAdjacentHTML('beforeend', '<div style="margin-top:10px">' + payBtn(r.payLink, r.amount) + '</div>'); return; } return say('mMsg', (r && r.message) || T('कुछ गड़बड़ हो गई।'), 'err'); }
     window.tutMyListing();
   });
   window.tutAddMore = async function () {
